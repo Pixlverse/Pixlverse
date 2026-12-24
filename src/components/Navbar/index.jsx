@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
+import StickyPill from "./StickyPill";
 import "./navbar.css";
 import { NAV_LINKS } from "../../data/site";
 
@@ -46,13 +47,14 @@ const Navbar = () => {
         <Link to="/" className="navbar-logo" aria-label="Pixlverse home">
           <img
             src="/images/pixlverse-wordmark-white.png"
-            alt="Pixlverse — website design & development"
+            alt="Pixlverse, digital product studio"
             width="475"
             height="120"
           />
         </Link>
 
         <ul className={`nav-menu${isOpen ? " active" : ""}`}>
+          <li className="nav-ink" aria-hidden="true"><StickyPill current={current} /></li>
           {NAV_LINKS.map((item, i) => {
             const isActive = current === normalize(item.path);
             return (
@@ -62,20 +64,6 @@ const Navbar = () => {
                   className={`nav-link${isActive ? " active" : ""}`}
                 >
                   {item.label}
-                  {/* one pill shared by every link: layoutId makes Framer glide
-                      it from the old active link to the new one on navigation */}
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-active-pill"
-                      className="nav-active-pill"
-                      aria-hidden="true"
-                      transition={
-                        reduceMotion
-                          ? { duration: 0 }
-                          : { type: "spring", stiffness: 380, damping: 32 }
-                      }
-                    />
-                  )}
                 </Link>
               </li>
             );

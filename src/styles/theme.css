@@ -1,0 +1,152 @@
+/* ============================================================
+   The site theme. Deep sapphire with soft gold highlights, Familjen Grotesk, compact scale.
+   Pages sit in <main class="sv">; the parts they share live here and
+   each page's own pieces live beside it. The navbar, footer and
+   splash screen are coloured at the bottom.
+   ============================================================ */
+/* The whole palette. Triplets are used where the page needs transparency,
+   and the canvases read --line, --mid and --spark from here too. */
+body.sapphire {
+  --ground: linear-gradient(158deg, #0b1c33 0, #102c4d 38%, #173f69 72%, #1d4c7a 100%);
+  --glow-a: 74 144 214;
+  --glow-b: 44 128 205;
+  --hi: #e2c77c;        /* buttons, figures, selected items */
+  --hi-2: #bd963f;      /* the far end of highlight gradients */
+  --hi-pale: #f8edcb;
+  --deep: #081629;      /* text on highlights, footer */
+  --lens-dim: #66552a;
+  --text: #f5f9ff;
+  --soft: #c3d4e8;
+  --line: 150 200 248;
+  --mid: 72 140 208;
+  --spark: 238 214 150;
+  --shade: 3 10 22;
+}
+.sv {
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  font: 400 1rem/1.55 "Familjen Grotesk", system-ui, sans-serif;
+  color: var(--text);
+  overflow-x: clip;
+}
+/* the whole page, menu and footer included, sits 5% larger */
+body.sapphire { background: var(--deep); zoom: 1.05; }
+body.sapphire::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(55% 60% at 92% 8%, rgb(var(--glow-a) / 0.4), transparent),
+    radial-gradient(52% 46% at 0 104%, rgb(var(--glow-b) / 0.24), transparent),
+    var(--ground);
+}
+.sv h1, .sv h2, .sv h3 { font-family: inherit; color: inherit; font-weight: 600; letter-spacing: -0.025em; text-wrap: balance; }
+.sv h1 { font-size: clamp(2.05rem, 3.7vw, 3.2rem); line-height: 1.04; }
+.sv h2 { font-size: clamp(1.5rem, 2.3vw, 2rem); line-height: 1.12; }
+.sv button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; }
+.sv :focus-visible { outline: 2px solid var(--hi); outline-offset: 4px; }
+.sv-btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 20px 5px 20px 5px;
+  background: linear-gradient(105deg, var(--hi), var(--hi-2));
+  color: var(--deep);
+  font-weight: 600;
+  transition: border-radius 0.3s var(--ease);
+}
+.sv-link { font-weight: 600; border-bottom: 1px solid var(--hi-2); padding-bottom: 2px; transition: color 0.2s; }
+.sv-link:hover { color: var(--hi); }
+.sv-btn:hover { border-radius: 5px 20px 5px 20px; }
+
+/* ---------- shared section parts ---------- */
+.sv-section { padding: clamp(42px, 4.6vw, 66px) 0; scroll-margin-top: 62px; }
+.sv-intro p { max-width: 58ch; margin-top: 16px; color: var(--soft); }
+.sv-intro .sv-best, .sv-best b { color: var(--text); }
+.sv-points { display: grid; gap: 0; }
+.sv-points li { padding: 8px 0; border-top: 1px solid rgb(var(--line) / 0.24); }
+.sv-wide .sv-intro { display: grid; grid-template-columns: 1fr 1.45fr; column-gap: 52px; }
+.sv-wide .sv-intro h2 { grid-row: span 2; }
+.sv-wide .sv-intro p:first-of-type { margin-top: 0; }
+
+
+/* two columns on the site's shared column line */
+.sv-pair { display: grid; grid-template-columns: 1fr 1.45fr; gap: 52px; align-items: start; }
+.sv-pair > div > p { margin-top: 16px; color: var(--soft); }
+/* page openings: the same clear space under the menu on every page */
+.sv-top, .hm-hero, .sv-hero { padding-top: 154px; }
+/* heading on the left, its introduction starting level with it on the right */
+.sv-open { display: grid; grid-template-columns: 1.3fr 1fr; gap: 60px; align-items: first baseline; }
+.sv-top p { max-width: 58ch; color: var(--soft); font-size: 1.05rem; }
+
+/* text beside a two-column list */
+.sv-rows { border-top: 2px solid var(--hi-2); }
+.sv-rows li span + span { color: var(--soft); }
+:is(.sv-dns, .sv-rows) li { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 9px 0; border-bottom: 1px solid rgb(var(--line) / 0.24); }
+
+/* figures under a hero */
+.sv-facts { display: flex; flex-wrap: wrap; gap: 12px 30px; margin: 30px 0 0; }
+.sv-facts div { display: flex; flex-direction: column-reverse; }
+.sv-facts dt { font-size: 0.86rem; color: var(--soft); }
+.sv-facts dd { margin: 0; font-size: 1.35rem; font-weight: 600; line-height: 1.2; color: var(--hi); }
+
+/* rows that light up as they cross the middle of the screen (LitRows) */
+
+/* items that share one spot; the current one shows */
+.sv-swap { display: grid; }
+.sv-swap > li { grid-area: 1 / 1; opacity: 0; pointer-events: none; transform: translateY(14px); transition: opacity 0.25s, transform 0.6s var(--ease); }
+.sv-swap > li[data-on="true"] { opacity: 1; pointer-events: auto; transform: none; transition-delay: 0.18s; }
+/* progress through a set of steps (Ticks.jsx) */
+.sv-ticks { display: flex; gap: 6px; margin-top: 20px; }
+.sv-ticks button { flex: 1; height: 26px; background: linear-gradient(rgb(var(--line) / 0.28), rgb(var(--line) / 0.28)) 50% / 100% 2px no-repeat; }
+.sv-ticks button[data-past="true"] { background-image: linear-gradient(var(--hi), var(--hi)); }
+
+/* held in place while its steps scroll past (ScrollSteps.jsx) */
+.sv-pin { position: sticky; }
+.sv-track::after { content: ""; display: block; height: calc(var(--steps) * var(--step, 38vh)); }
+
+/* ---------- client words ---------- */
+.sv-voices { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; padding-top: 14px; text-align: left; }
+.sv-voices figure { margin: 0; }
+.sv-voices blockquote { margin: 0; color: var(--soft); }
+.sv-voices figcaption { display: flex; align-items: center; gap: 12px; margin-top: 14px; font-size: 0.93rem; line-height: 1.35; }
+.sv-voices figcaption img { width: 52px; height: 52px; object-fit: cover; border-radius: 50% 50% 50% 6px; }
+
+/* ---------- end ---------- */
+.sv-end { margin-top: -80px; padding-top: 150px; overflow: hidden; pointer-events: none; text-align: center; }
+.sv-end > div { position: relative; isolation: isolate; padding: 62px 20px 54px; pointer-events: auto; }
+.sv-end > div::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 0; width: max(190vw, 1300px); aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: radial-gradient(46% 250px at 50% 0, rgb(var(--mid) / 0.5), transparent), var(--deep); box-shadow: 0 -8px 80px rgb(var(--glow-a) / 0.5); }
+/* first light along the edge, brightest in the middle */
+.sv-end > div::after { content: ""; position: absolute; z-index: -1; left: 50%; top: 0; width: max(190vw, 1300px); aspect-ratio: 1; translate: -50% 0; border-radius: 50%; border-top: 2px solid var(--hi); filter: drop-shadow(0 0 10px rgb(var(--spark) / 0.75)); -webkit-mask: linear-gradient(90deg, transparent 27%, #000 50%, transparent 73%); mask: linear-gradient(90deg, transparent 27%, #000 50%, transparent 73%); }
+.sv-end h2 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); }
+.sv-end p { margin: 8px 0 18px; color: var(--soft); }
+
+/* ---------- narrower screens ---------- */
+@media (max-width: 900px) {
+  .sv-voices, .sv-wide .sv-intro { grid-template-columns: minmax(0, 1fr); }
+  .sv-voices { gap: 30px; }
+  .sv-ticks { margin-top: 10px; }
+  .sv-pair { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .sv-top, .hm-hero, .sv-hero { padding-top: 116px; }
+  .sv-open { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .sv-wide .sv-intro p:first-of-type { margin-top: 12px; }
+}
+@media (max-width: 600px) {
+  :is(.sv-dns, .sv-rows) li { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* ============================================================
+   Shared chrome
+   ============================================================ */
+body.sapphire .navbar-inner { background: color-mix(in srgb, var(--deep) 88%, transparent); border-color: rgb(var(--line) / 0.16); box-shadow: 0 12px 34px rgb(var(--shade) / 0.35); }
+body.sapphire .nav-cta { background: var(--hi); color: var(--deep); box-shadow: none; }
+body.sapphire .nav-cta:hover { background: #fff; color: var(--deep); }
+body.sapphire .scroll-progress { background: var(--hi); }
+body.sapphire .back-to-top { background: var(--deep); box-shadow: 0 8px 22px rgb(var(--shade) / 0.4); }
+body.sapphire .footer { background: var(--deep); color: var(--soft); }
+body.sapphire .footer::before { display: none; }
+body.sapphire .footer :is(p, li, li a) { color: var(--soft); }
+body.sapphire .footer a:hover { color: var(--hi); }
+@media (max-width: 900px) {
+  body.sapphire .nav-menu { background: var(--deep); }
+}
+body.sapphire ::selection { background: rgb(var(--spark) / 0.3); color: #fff; }

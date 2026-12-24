@@ -5,15 +5,15 @@ import { SITE, FAQS, SERVICES } from "../data/site";
    they go live. */
 const sameAs = [SITE.instagram];
 
-// ProfessionalService / web design business — drives local pack + knowledge results.
+// ProfessionalService / digital product studio — drives local pack + knowledge results.
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   "@id": `${SITE.url}/#organization`,
   name: SITE.name,
-  alternateName: "Pixlverse Web Studio",
+  alternateName: "Pixlverse Digital Product Studio",
   description:
-    "Pixlverse is a website design and development studio in Kerala, India. We build fast, SEO-ready websites for businesses across India, the UK, Qatar and Dubai, and we stay on after launch to keep them secure, updated and growing.",
+    "Pixlverse is a digital product studio that turns ideas into websites, web apps, mobile apps and online stores. We design, build and support digital products for clients in India, the UK, Qatar, the UAE, Sweden and worldwide.",
   url: SITE.url,
   email: SITE.email,
   telephone: SITE.phoneE164,
@@ -22,6 +22,11 @@ export const organizationSchema = {
   foundingDate: SITE.founded,
   priceRange: "$$",
   knowsAbout: [
+    "Digital Product Development",
+    "MVP Development",
+    "Web Application Development",
+    "Mobile App Development",
+    "E-commerce Development",
     "Website Design",
     "Web Development",
     "SEO Optimization",
@@ -82,6 +87,7 @@ export const servicesSchema = {
     item: {
       "@type": "Service",
       name: s.title,
+      url: `${SITE.url}/services#${s.slug}`,
       description: s.blurb,
       provider: { "@id": `${SITE.url}/#organization` },
       areaServed: SITE.areasServed,

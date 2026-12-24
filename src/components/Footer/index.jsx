@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import PixelRun from "../PixelRun";
 import "./footer.css";
 import { FaEnvelope, FaInstagram, FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import { SITE, NAV_LINKS, SERVICES, SERVING } from "../../data/site";
@@ -9,20 +10,20 @@ const Footer = () => {
 
   return (
     <footer className="footer">
+      <PixelRun />
       <div className="footer-main container">
         <div className="footer-brand">
           <img
             src="/images/pixlverse-wordmark-white.png"
-            alt="Pixlverse — website design & development"
+            alt="Pixlverse, digital product studio"
             className="footer-logo"
             width="475"
             height="120"
           />
           <p className="footer-desc">
-            Pixlverse is a website design and development studio in{" "}
-            {SITE.region}, India. We build fast, SEO-ready websites for
-            businesses across {SITE.countries}, and we stay on after launch to
-            keep them secure, updated and growing.
+            Pixlverse is a digital product studio. We turn ideas into websites,
+            web apps and mobile apps for clients in {SITE.countries}, and we
+            stay on after launch to keep them secure, updated and growing.
           </p>
           <a className="footer-email" href={`mailto:${SITE.email}`}>
             <FaEnvelope /> {SITE.email}
@@ -87,11 +88,10 @@ const Footer = () => {
 
       <div className="footer-bottom container">
         <p>
-          © {year} {SITE.name}. All rights reserved.
+          © {year} {SITE.name}. All rights reserved. Based in {SITE.region}, {SITE.country}.
         </p>
         <p className="footer-keywords">
-          Website Design · Web Development · SEO Optimization · Maintenance &amp;
-          Support · Website Revamps · Domain &amp; Hosting
+          {SERVICES.map((s) => s.title).join(" · ")}
         </p>
       </div>
     </footer>

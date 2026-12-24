@@ -1,0 +1,123 @@
+/* A small product on a computer and a phone screen, laid out with container units. */
+/* the two screens */
+.ws-desk { border-radius: 16px; overflow: hidden; background: #071326; box-shadow: 0 50px 100px rgb(var(--shade) / 0.65), 0 0 0 1px rgba(255, 255, 255, 0.18); }
+.ws-desk > p { margin: 9px auto; width: 46%; padding: 3px 14px; border-radius: 10px; background: rgb(var(--line) / 0.13); font-size: 0.8rem; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ws-desk > div { aspect-ratio: 1000 / 660; container-type: size; }
+.ws-phone { position: absolute; right: -3%; bottom: 0; width: 23%; padding: 5px; border-radius: 24px; background: #050d1a; box-shadow: 0 34px 70px rgb(var(--shade) / 0.8), 0 0 0 1px rgba(255, 255, 255, 0.28); transform: translateZ(90px); }
+.ws-phone > div { aspect-ratio: 9 / 18.4; border-radius: 19px; overflow: hidden; container-type: size; }
+
+/* ---------- the sketched website ---------- */
+.ws { --ink: #fff; --page: #1b0706; --cta: #f0b266; --cta-ink: #240a06; --face: "Instrument Serif", Georgia, serif; position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--page); color: var(--ink); font: 400 1.75cqw/1.45 "Familjen Grotesk", system-ui, sans-serif; }
+.ws > * { position: absolute; }
+.ws img { inset: 0; width: 100%; height: 100%; object-fit: cover; animation: ws-open 1.1s 0.5s var(--ease) both; }
+.ws-bar { left: 4cqw; right: 4cqw; top: 3.4cqw; display: flex; align-items: center; gap: 3cqw; }
+.ws-bar span { white-space: nowrap; }
+.ws-bar b { margin-right: auto; font: 400 2.7cqw/1 var(--face); white-space: nowrap; }
+.ws u { display: inline-block; padding: 1.1cqw 2.3cqw; border-radius: 9cqw; background: var(--cta); color: var(--cta-ink); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.ws-main { left: 4cqw; right: 4cqw; }
+.ws-main strong { display: block; font: 400 clamp(5cqw, calc(150cqw / var(--long)), 12.5cqw)/0.98 var(--face); letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: anywhere; }
+.ws-main p { max-width: 36ch; margin: 2cqw 0 2.8cqw; font-size: 2.05cqw; }
+.ws-foot { left: 4cqw; right: 4cqw; bottom: 3cqw; display: flex; gap: 5cqw; padding-top: 1.7cqw; border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+
+.ws[data-kind="website"] .ws-main { top: 21cqw; text-align: center; }
+.ws[data-kind="website"] .ws-main p { margin-inline: auto; }
+.ws[data-kind="website"] .ws-foot { justify-content: center; }
+
+.ws[data-kind="booking"] { --ink: #3a2418; --page: #f6ede1; --cta: #3a2418; --cta-ink: #f6ede1; }
+.ws[data-kind="booking"] img { left: 54%; top: 11cqw; width: 42%; height: 46cqw; border-radius: 30cqw 30cqw 1cqw 1cqw; }
+.ws[data-kind="booking"] .ws-main { top: 17cqw; right: 48cqw; }
+.ws[data-kind="booking"] .ws-main strong { font-size: clamp(4.6cqw, calc(205cqw / var(--long)), 7.6cqw); }
+.ws[data-kind="booking"] .ws-foot { right: 50cqw; gap: 3cqw; }
+
+.ws[data-kind="app"] { --ink: #06353a; --page: #f3fbfa; --cta: #0a6f73; --cta-ink: #fff; --face: "Familjen Grotesk", system-ui, sans-serif; }
+.ws[data-kind="app"] img { left: auto; right: 0; width: 47%; border-radius: 11cqw 0 0 0; }
+.ws[data-kind="app"] .ws-bar { right: 51cqw; gap: 2cqw; }
+.ws[data-kind="app"] .ws-bar u { display: none; }
+.ws[data-kind="app"] .ws-bar b { font: 700 2.1cqw/1 var(--face); }
+.ws[data-kind="app"] .ws-main { top: 17cqw; right: 51cqw; }
+.ws[data-kind="app"] .ws-main strong { font: 600 clamp(3.6cqw, calc(170cqw / var(--long)), 5.6cqw)/1.08 var(--face); letter-spacing: -0.04em; }
+.ws[data-kind="app"] .ws-foot { right: 51cqw; gap: 2.4cqw; font-size: 1.55cqw; }
+
+.ws[data-kind="store"] { --ink: #fbf7e6; --page: #10231a; --cta: #fbf7e6; --cta-ink: #10231a; --face: "Familjen Grotesk", system-ui, sans-serif; }
+.ws[data-kind="store"] img { filter: brightness(0.78); }
+.ws[data-kind="store"] .ws-bar b { font-weight: 700; }
+.ws[data-kind="store"] .ws-main { bottom: 11.5cqw; }
+.ws[data-kind="store"] .ws-main strong { order: 3; margin-top: 2cqw; font: 700 clamp(6cqw, calc(140cqw / var(--long)), 13cqw)/0.86 var(--face); letter-spacing: -0.06em; }
+.ws[data-kind="store"] .ws-main { display: flex; flex-direction: column; align-items: flex-start; }
+
+.ws[data-kind="dashboard"] { --ink: #f2efe8; --page: #0e1115; --cta: #cbb68b; --cta-ink: #14171b; }
+
+/* dashboard: figures, a trend and the latest activity */
+.ws-board { left: 4cqw; right: var(--clear, 4cqw); top: 13cqw; }
+.ws-board strong { display: block; font: 600 4.2cqw/1.1 "Familjen Grotesk", system-ui, sans-serif; letter-spacing: -0.03em; overflow-wrap: anywhere; }
+.ws-board dl { display: flex; gap: 6cqw; margin: 2.6cqw 0 1.6cqw; }
+.ws-board dl div { display: flex; flex-direction: column-reverse; }
+.ws-board dt { opacity: 0.72; }
+.ws-board dd { margin: 0; font-size: 3.6cqw; font-weight: 600; line-height: 1.15; color: var(--cta); }
+.ws-board svg { display: block; width: 100%; height: 15cqw; margin-bottom: 1.4cqw; }
+.ws-board path { fill: color-mix(in srgb, var(--cta) 20%, transparent); }
+.ws-board path + path { fill: none; stroke: var(--cta); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.ws-board svg { animation: ws-line 1.4s 0.5s var(--ease) both; }
+.ws-board p { display: flex; justify-content: space-between; padding: 0.9cqw 0; border-top: 1px solid rgb(255 255 255 / 0.16); }
+.ws-board p b { font-weight: 500; opacity: 0.8; }
+@keyframes ws-line { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+/* booking: the days to choose from */
+.ws-days { left: 4cqw; right: 50cqw; bottom: 3.4cqw; display: flex; border-top: 1px solid rgb(58 36 24 / 0.3); padding-top: 1.6cqw; }
+.ws-days span { flex: 1; padding: 0.9cqw 0; text-align: center; white-space: nowrap; }
+.ws-days span[data-on="true"] { background: var(--cta); color: var(--cta-ink); }
+.ws-app { display: none; }
+
+/* on the phone: one column, larger type, the menu folded away */
+@container (max-width: 260px) {
+  .ws { font-size: 5.6cqw; }
+  .ws .ws-bar { left: 7cqw; right: 7cqw; top: 9cqw; }
+  .ws .ws-bar b { font-size: 7.2cqw; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
+  .ws .ws-bar :is(span, u) { display: none; }
+  .ws .ws-bar::after { content: ""; flex: none; width: 7cqw; height: 3.4cqw; border-block: 1px solid currentColor; }
+  .ws u { padding: 3.4cqw 7cqw; }
+  .ws[data-kind] .ws-main { left: 7cqw; right: 7cqw; }
+  .ws[data-kind] .ws-main strong { font-size: clamp(11cqw, calc(260cqw / var(--long)), 19cqw); }
+  .ws .ws-main p { font-size: 5.8cqw; margin: 4cqw 0 6cqw; }
+  .ws .ws-foot { display: none; }
+  .ws[data-kind="website"] .ws-main, .ws[data-kind="store"] .ws-main { top: auto; bottom: 14cqw; }
+  .ws[data-kind="booking"] img { left: 7cqw; top: 24cqw; width: 86cqw; height: 78cqw; border-radius: 43cqw 43cqw 2cqw 2cqw; }
+  .ws[data-kind="app"] img { left: 0; right: 0; top: 24cqw; width: 100%; height: 72cqw; border-radius: 0; }
+  .ws[data-kind="booking"] .ws-main { top: 106cqw; }
+  .ws[data-kind="booking"] .ws-main p { display: none; }
+  .ws[data-kind="booking"] .ws-main u { margin-top: 5cqw; }
+  .ws .ws-days { left: 7cqw; right: 7cqw; bottom: 12cqw; padding-top: 5cqw; }
+  .ws .ws-days span { padding: 3cqw 0; font-size: 4.7cqw; letter-spacing: -0.02em; }
+  .ws .ws-board { left: 7cqw; right: 7cqw; top: 27cqw; }
+  .ws .ws-board strong { font-size: 10.5cqw; }
+  .ws .ws-board dl { justify-content: space-between; gap: 3cqw; margin: 7cqw 0 5cqw; }
+  .ws .ws-board dd { font-size: 10cqw; }
+  .ws .ws-board dl div:nth-child(3) { display: none; }
+  .ws .ws-board svg { height: 46cqw; margin-bottom: 5cqw; }
+  .ws .ws-board p { padding: 3cqw 0; }
+  .ws[data-kind="app"] .ws-main { display: none; }
+  .ws[data-kind="app"] img { left: 7cqw; width: 86cqw; height: 58cqw; border-radius: 8cqw 2cqw; }
+  .ws .ws-app { display: block; inset: 66cqw 7cqw 0; }
+  .ws[data-kind="app"] .ws-bar { right: 7cqw; }
+  .ws[data-kind="app"] .ws-bar b { font-size: 7.2cqw; line-height: 1.2; }
+  .ws-app em { display: block; color: #fff; text-shadow: 0 0 3cqw #06353a, 0 0 1cqw #06353a; padding-left: 5cqw; font-style: normal; font-weight: 600; }
+  .ws-app strong { display: block; margin: 13cqw 0 4cqw; font: 600 10.5cqw/1.05 var(--face); letter-spacing: -0.04em; }
+  .ws-app p { display: flex; justify-content: space-between; padding: 3.4cqw 0; border-top: 1px solid rgb(6 53 58 / 0.18); }
+  .ws-app p b { color: var(--cta); }
+  .ws-app > div { position: absolute; left: 0; right: 0; bottom: 9cqw; display: flex; justify-content: space-between; }
+  .ws-app > div b { color: var(--cta); border-bottom: 2px solid; }
+}
+
+/* built in front of you: outlines first, then colour and words */
+.ws :is(.ws-bar, strong, .ws-main p, .ws-main u, .ws-foot, .ws-days, .ws-board dl, .ws-board p, .ws-app p) { animation: ws-set 1s var(--ease) both; }
+.ws strong { animation-delay: 0.16s; }
+.ws .ws-main p { animation-delay: 0.3s; }
+.ws .ws-main u { animation-delay: 0.42s; }
+.ws .ws-foot { animation-delay: 0.54s; }
+@keyframes ws-set {
+  0% { opacity: 0; transform: translateY(1.6cqw); }
+  35%, 55% { opacity: 1; color: transparent; background-color: transparent; outline: 1px solid var(--hi); outline-offset: 0.5cqw; transform: none; }
+}
+@keyframes ws-open { from { clip-path: inset(100% 0 0 0); scale: 1.12; } to { clip-path: inset(0); scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .ws * { animation: none !important; transition: none; } }
+@media (max-width: 900px) { .ws-phone { width: 25%; border-radius: 18px; } .ws-phone > div { border-radius: 14px; } }

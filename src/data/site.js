@@ -5,7 +5,7 @@
 export const SITE = {
   name: "Pixlverse",
   legalName: "Pixlverse",
-  tagline: "Website Design & Development in Kerala, India",
+  tagline: "Digital Product Studio",
   url: "https://www.pixlverse.in",
   email: "explore.pixlverse@gmail.com",
   /* `phone` is how the number is shown; `phoneE164` feeds tel: links, the
@@ -18,19 +18,19 @@ export const SITE = {
   country: "India",
   // Schema.org-friendly names
   areasServed: [
-    "Kerala",
     "India",
     "United Kingdom",
     "Qatar",
     "United Arab Emirates",
+    "Sweden",
   ],
   // Human-readable list used in body copy
-  countries: "India, the UK, Qatar and Dubai",
-  countryCount: "4",
+  countries: "India, the UK, Qatar, the UAE and Sweden",
+  countryCount: "5",
   projectCount: "25+",
   founded: "2023",
   responseTime: "24 hours",
-  defaultOgImage: "https://www.pixlverse.in/images/pixlverse-og.png",
+  defaultOgImage: "https://www.pixlverse.in/images/og/home.jpg",
   /* square, light-background mark — what Google wants for Organization.logo */
   organizationLogo: "https://www.pixlverse.in/images/pixlverse-logo-white-bg.png",
 };
@@ -51,6 +51,26 @@ export const NAV_LINKS = [
  * `titleTop` / `titleBottom` — the two-tone title on the Home cards.
  */
 export const SERVICES = [
+  {
+    icon: "idea",
+    slug: "idea-to-product",
+    title: "Idea to Product",
+    titleTop: "Idea",
+    titleBottom: "to Product",
+    heading: "From a Rough Idea to a Product People Use",
+    card:
+      "Bring us a sentence or a sketch. We shape it into a clear plan, a prototype you can click and a first version you can launch.",
+    blurb:
+      "You don't need a specification to start. We help you work out who it's for and what it has to do first, then design, build and launch it with you, one clear step at a time.",
+    points: [
+      "Working sessions to shape the idea and its first goal",
+      "A clickable prototype to test with real people",
+      "A first version (MVP) with only what matters",
+      "New releases guided by what your users tell you",
+    ],
+    bestFor:
+      "Founders with a new idea, and businesses ready to turn a manual process into a product.",
+  },
   {
     icon: "design",
     slug: "website-design",
@@ -79,17 +99,57 @@ export const SERVICES = [
     titleBottom: "Development",
     heading: "Fast, Secure Web Development for Growing Businesses",
     card:
-      "Fast, secure, mobile-friendly websites, from simple business sites to full web apps, built to grow with you.",
+      "Fast, secure, mobile-friendly websites and online stores, built with clean code and ready to grow with you.",
     blurb:
-      "Speed and reliability directly affect both Google rankings and sales. We build sites with clean, efficient code, from simple static pages to full-stack web apps.",
+      "Speed and reliability directly affect both Google rankings and sales. We build with clean, efficient code, from simple business sites to full online stores.",
     points: [
-      "Static, dynamic and full-stack websites",
+      "Business websites, content sites and online stores",
       "Optimised code and lazy loading for faster pages",
       "Tested across all major browsers and devices",
       "APIs and third-party integrations (payments, forms, booking, CRM)",
     ],
     bestFor:
-      "Business websites, online stores, portals and custom web applications.",
+      "Business websites, online stores and sites that need to connect with other tools.",
+  },
+  {
+    icon: "webapp",
+    slug: "web-apps",
+    title: "Web Apps & Software",
+    titleTop: "Web Apps",
+    titleBottom: "& Software",
+    heading: "Web Apps and Software Built Around How You Work",
+    card:
+      "Dashboards, customer portals, booking systems and SaaS products that replace spreadsheets and repeated work.",
+    blurb:
+      "When a website isn't enough, we build the system behind it. Everyone signs in to one place and sees exactly what they need, on any device with a browser.",
+    points: [
+      "Dashboards and admin panels",
+      "Customer portals and booking systems",
+      "SaaS products with accounts and payments",
+      "Automation that connects the tools you already use",
+    ],
+    bestFor:
+      "Teams that have outgrown spreadsheets, and founders building a software product.",
+  },
+  {
+    icon: "mobile",
+    slug: "mobile-apps",
+    title: "Mobile Apps",
+    titleTop: "Mobile",
+    titleBottom: "Apps",
+    heading: "Mobile Apps Your Customers Keep Coming Back To",
+    card:
+      "iPhone and Android apps that feel quick and natural, designed, built and launched by one team.",
+    blurb:
+      "An app earns its place on someone's phone by being quick, clear and useful. We design and build for iPhone and Android, along with everything that runs behind the screen.",
+    points: [
+      "Design for iPhone and Android",
+      "Sign-in, payments and notifications",
+      "The server and admin panel behind the app",
+      "Help with App Store and Google Play launch",
+    ],
+    bestFor:
+      "Businesses with regular customers, and ideas that belong in someone's pocket.",
   },
   {
     icon: "seo",
@@ -99,14 +159,14 @@ export const SERVICES = [
     titleBottom: "Optimization",
     heading: "SEO Services to Help Your Business Get Found on Google",
     card:
-      "Technical SEO, clean code and speed tuning built in from day one, so customers in Kerala and across India can find you on Google.",
+      "Technical SEO, clean code and speed tuning built in from day one, so the right customers can find you on Google.",
     blurb:
-      "Great design means little if nobody finds it. We build technical SEO into every site and help local businesses show up when nearby customers search.",
+      "Great design means little if nobody finds it. We build technical SEO into every public page and help local businesses show up when nearby customers search.",
     points: [
       "Technical and on-page SEO",
       "Structured data and XML sitemaps",
       "Core Web Vitals and page-speed tuning",
-      "Local search optimisation for Kerala and India",
+      "Local search optimisation for the areas you serve",
     ],
     bestFor:
       "Businesses that want more enquiries from search rather than relying on referrals or ads alone.",
@@ -117,11 +177,11 @@ export const SERVICES = [
     title: "Maintenance & Support",
     titleTop: "Maintenance",
     titleBottom: "& Support",
-    heading: "Website Maintenance and Support After Launch",
+    heading: "Maintenance and Support After Launch",
     card:
-      "Backups, updates, security checks and quick fixes. Your website stays fast and safe while you run your business.",
+      "Backups, updates, security checks and quick fixes. Your website or app stays fast and safe while you run your business.",
     blurb:
-      "Websites need care: updates, backups and protection. We keep yours secure, fast and current, so you never need to worry about it.",
+      "Websites and apps need care: updates, backups and protection. We keep yours secure, fast and current, so you never need to worry about it.",
     points: [
       "Regular backups",
       "Security and uptime monitoring",
@@ -129,7 +189,7 @@ export const SERVICES = [
       "Bug fixes and content updates",
     ],
     bestFor:
-      "Anyone who'd rather run their business than manage their website.",
+      "Anyone who'd rather run their business than manage their website or app.",
   },
   {
     icon: "revamp",
@@ -186,9 +246,20 @@ export const PROJECTS = [
     url: "https://hiwagamakers.com/",
     image: "/images/hiwaga-makers.webp",
     category: "Advertising",
-    location: null,
+    location: "India",
     blurb:
-      "A full-service advertising and marketing agency that grew from video production and storytelling into a strategic creative partner. We built a website that reflects that story and helps them win brands through strategy, content and campaigns. Hiwaga Makers is also our creative partner.",
+      "A full-service advertising and marketing agency that grew from video production and storytelling into a strategic creative partner. We built a website that reflects that story and helps them win brands through strategy, content and campaigns. We are also the web partner for their clients.",
+    result: null,
+    featured: false,
+  },
+  {
+    name: "Between Global",
+    url: "https://betweenglobal.com/",
+    image: "/images/between-global.webp",
+    category: "Business growth",
+    location: "India",
+    blurb:
+      "A website for a founder-led collective of independent specialists in branding, consulting, marketing and SEO. Visitors can see who would work on their business and build their own team around a brief.",
     result: null,
     featured: false,
   },
@@ -197,7 +268,7 @@ export const PROJECTS = [
     url: "https://www.thenearbymart.com/",
     image: "/images/nearbymart.webp",
     category: "E-commerce",
-    location: null,
+    location: "India",
     blurb:
       "An online storefront for Nearbymart Hypermarket, bringing quality products and everyday convenience to the neighbourhood at prices customers love.",
     result: null,
@@ -216,12 +287,23 @@ export const PROJECTS = [
     featured: true,
   },
   {
+    name: "Ananthu Vasudev",
+    url: "https://ananthu.in/",
+    image: "/images/ananthu-vasudev.webp",
+    category: "Personal brand",
+    location: "India",
+    blurb:
+      "A personal website for marketing consultant Ananthu Vasudev, bringing his services, approach, clients and writing together around one line: ideas, made clear.",
+    result: null,
+    featured: false,
+  },
+  {
     name: "Alisha Tours & Travels",
     url: "https://alishatravels.in/",
-    image: "/images/alisha-tours-travels.webp",
+    image: "/images/alishatravels.webp",
     partner: "Hiwaga Makers",
     category: "Travel",
-    location: null,
+    location: "India",
     blurb:
       "Alisha Tours & Travels creates personalised travel experiences with over a decade of expertise, offering customised leisure, corporate and MICE journeys with seamless planning and exceptional service worldwide.",
     result: null,
@@ -232,7 +314,7 @@ export const PROJECTS = [
     url: "https://www.ajhomeslettings.co.uk/",
     image: "/images/aj-homes-lettings-ltd.webp",
     category: "Real Estate",
-    location: "Birmingham, UK",
+    location: "UK",
     blurb:
       "A website for one of Birmingham's leading property agencies, showcasing their lettings and sales services and property listings clearly for tenants, landlords and buyers.",
     result: null,
@@ -243,9 +325,9 @@ export const PROJECTS = [
     url: "https://komathassociates.in/",
     image: "/images/komath-associates.webp",
     category: "Legal",
-    location: "Kerala",
+    location: "India",
     blurb:
-      "A professional website for a respected Kerala law firm with nearly two decades of experience, built to communicate trust and make it easy for clients to get in touch.",
+      "A professional website for a respected law firm with nearly two decades of experience, built to communicate trust and make it easy for clients to get in touch.",
     result: null,
     featured: false,
   },
@@ -254,7 +336,7 @@ export const PROJECTS = [
     url: "https://www.evolverscareerclinic.com/",
     image: "/images/evolvers-career-clinic.webp",
     category: "Careers",
-    location: null,
+    location: "India",
     blurb:
       "A career transformation platform offering recruiter-backed resumes, LinkedIn profiles, interview prep and global application support, presented clearly so job seekers know exactly how to get started.",
     result: null,
@@ -265,7 +347,7 @@ export const PROJECTS = [
     url: "https://blindschoolktm.com/",
     image: "/images/government-high-school-for-the-blind-olassa.webp",
     category: "Non-profit",
-    location: "Kottayam, Kerala",
+    location: "India",
     blurb:
       "A website for the only high school for visually challenged students owned by the Government of Kerala, designed with accessibility at its core.",
     result: null,
@@ -276,7 +358,7 @@ export const PROJECTS = [
     url: "https://internpreneur.in/",
     image: "/images/intern-preneur-development-program.webp",
     category: "EdTech",
-    location: null,
+    location: "India",
     blurb:
       "A website for India's exclusive online finishing school, helping students and professionals build employability through real-world, career-ready training.",
     result: null,
@@ -287,7 +369,7 @@ export const PROJECTS = [
     url: "https://shibianand.com/",
     image: "/images/nable-by-shibi-anand.webp",
     category: "Education",
-    location: null,
+    location: "India",
     blurb:
       "A website for a personalised support and learning practice that helps individuals and institutions realise their full potential.",
     result: null,
@@ -295,18 +377,32 @@ export const PROJECTS = [
   },
 ];
 
-/** Creative partnership section on the Projects page. */
+/** The id a project has on the Projects page, for links straight to it. */
+export const projectId = (name) =>
+  name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
 /**
- * Our creative partner. Projects delivered together carry a `partner` tag in
- * PROJECTS above; this is the note that explains what that tag means. The
- * standalone "Built Together" section it replaced said the same thing at
- * section length and duplicated two projects already listed.
+ * Agencies whose clients we build websites for. `name` matches an entry in
+ * PROJECTS, and projects delivered together carry it as `partner`.
  */
-export const PARTNER = {
-  name: "Hiwaga Makers",
-  note:
-    "Their strategy, content and campaigns meet our design and development, so the brand looks and feels the same from the first ad to the final click.",
-};
+export const PARTNERS = [
+  {
+    name: "Hiwaga Makers",
+    logo: "/images/logo-hiwaga.webp",
+    height: 173,
+    kind: "Advertising and marketing",
+    note:
+      "We are the web partner for their clients, so a brand looks and feels the same from the first ad to the final click.",
+  },
+  {
+    name: "Between Global",
+    logo: "/images/logo-between.webp",
+    height: 151,
+    kind: "Founder-led business growth",
+    note:
+      "When a client's plan calls for a website, we design and build it alongside their specialists.",
+  },
+];
 
 export const TESTIMONIALS = [
   {
@@ -330,8 +426,8 @@ export const PROCESS = [
   {
     step: "01",
     title: "Discover",
-    desc: "We learn about your business, customers and goals, then plan a website strategy that fits.",
-    descShort: "We learn your business, goals and audience, then map a strategy.",
+    desc: "We learn about your business, customers and goals, then turn the idea into a clear plan.",
+    descShort: "We learn your business, goals and audience, then shape the idea into a plan.",
   },
   {
     step: "02",
@@ -343,22 +439,22 @@ export const PROCESS = [
   {
     step: "03",
     title: "Develop",
-    desc: "We turn the approved design into fast, SEO-ready code that works on every phone, tablet and browser.",
+    desc: "We turn the approved design into a fast, reliable product that works on every phone, tablet and browser.",
     descShort:
-      "We build clean, fast, SEO-ready code that works on every device.",
+      "We build a fast, reliable product with clean code that works on every device.",
   },
   {
     step: "04",
     title: "Launch & Support",
-    desc: "We go live, optimise for search and stay on as your ongoing website partner.",
+    desc: "We go live, learn from real use and stay on as your ongoing product partner.",
     descShort:
-      "We deploy, optimise for search and stay on to keep things sharp.",
+      "We launch, learn from real use and stay on to keep improving it.",
   },
 ];
 
 export const STATS = [
   { value: "25+", label: "Websites delivered", note: null },
-  { value: "4", label: "Countries served", note: "India · UK · Qatar · Dubai" },
+  { value: "5", label: "Countries served", note: "India · UK · Qatar · UAE · Sweden" },
   { value: "2023", label: "Crafting since", note: null },
   { value: "100%", label: "Client-first focus", note: null },
 ];
@@ -371,16 +467,17 @@ export const STATS = [
 export const HERO_TRUST = [
   { value: "25+", label: "Websites launched", note: "Live and in business" },
   {
-    value: "4",
+    value: "5",
     label: "Countries served",
     note: null,
     /* ISO codes drive the flag art; `name` is the text that stays in the
-       markup for crawlers and screen readers. Dubai flies the UAE flag. */
+       markup for crawlers and screen readers. */
     flags: [
       { code: "in", name: "India" },
       { code: "gb", name: "UK" },
       { code: "qa", name: "Qatar" },
-      { code: "ae", name: "Dubai" },
+      { code: "ae", name: "UAE" },
+      { code: "se", name: "Sweden" },
     ],
   },
   { value: "2023", label: "Building since", note: "Independent studio" },
@@ -393,13 +490,13 @@ export const WHY_POINTS = [
     icon: "details",
     color: "#7b3fe4",
     title: "Sharp on the details",
-    text: "Spacing, speed, and how a page feels on a phone. We sweat the small stuff so you don't have to.",
+    text: "Spacing, speed, and how a screen feels in the hand. We sweat the small stuff so you don't have to.",
   },
   {
     icon: "found",
     color: "#f5a524",
     title: "Built to be found",
-    text: "Every site ships with technical SEO and fast load times, because a beautiful site nobody finds earns nothing.",
+    text: "Public pages ship with technical SEO and fast load times, because a beautiful product nobody finds earns nothing.",
   },
   {
     icon: "plain",
@@ -411,13 +508,13 @@ export const WHY_POINTS = [
     icon: "roof",
     color: "#b43f8f",
     title: "Design and engineering under one roof",
-    text: "Your site looks great and runs great.",
+    text: "The people who design your product also build it, so it looks great, runs great and nothing gets lost in between.",
   },
   {
     icon: "stay",
     color: "#24b700",
     title: "We don't vanish after launch",
-    text: "Ongoing support is part of how we work.",
+    text: "Updates, fixes and improvements come from the same team that built it. Ongoing support is part of how we work.",
   },
 ];
 
@@ -460,12 +557,16 @@ export const SECTORS = [
 
 /** "What do you need?" options in the contact form. */
 export const ENQUIRY_TYPES = [
+  "Idea to product",
   "Website design",
   "Web development",
+  "Web app or software",
+  "Mobile app",
   "SEO",
   "Website revamp",
   "Maintenance",
   "Domain & hosting",
+  "Agency partnership",
   "Not sure yet",
 ];
 
@@ -490,22 +591,33 @@ export const NEXT_STEPS = [
 
 /** Areas listed in the footer. */
 export const SERVING = [
-  "Kerala",
-  "Across India",
-  "UK, Qatar & Dubai",
-  "International clients",
+  "India",
+  "United Kingdom",
+  "Qatar & UAE",
+  "Sweden",
+  "Clients worldwide",
 ];
 
 export const FAQS = [
   {
-    icon: "location",
-    q: "Are you a website development company based in Kerala?",
-    a: "Yes. Pixlverse is a web design and development studio based in Kerala, India. We work with businesses across Kerala, the rest of India and international clients in the UK, Qatar and Dubai, through video calls, email and clear project updates.",
+    icon: "idea",
+    q: "I only have an idea. Can you help me turn it into a product?",
+    a: "Yes. We start by working out who it's for and what it has to do first. Then we design a prototype you can click through, build a first version, launch it and keep improving it with you. You don't need a specification or a technical background.",
+  },
+  {
+    icon: "build",
+    q: "Do you only build websites, or apps and software too?",
+    a: "All of them. We design and build websites, online stores, web apps, dashboards, booking systems and mobile apps for iPhone and Android, and we look after them once they're live.",
+  },
+  {
+    icon: "worldwide",
+    q: "Which countries do you work with?",
+    a: "We work with clients worldwide, including businesses in India, the UK, Qatar, the UAE (Dubai) and Sweden. Everything runs online through video calls, email and clear project updates, so distance is never a barrier.",
   },
   {
     icon: "price",
-    q: "How much does a website cost?",
-    a: "It depends on the number of pages, features and goals. A simple business site is very different from an online store or a custom web app. Tell us what you need and we'll send a clear, no-obligation quote within 24 hours.",
+    q: "How much does a website or app cost?",
+    a: "It depends on the features, the number of screens and your goals. A simple business site is very different from an online store, a custom web app or a mobile app. Tell us what you need and we'll send a clear, no-obligation quote within 24 hours.",
   },
   {
     icon: "ranking",
@@ -514,7 +626,7 @@ export const FAQS = [
   },
   {
     icon: "upkeep",
-    q: "Will you maintain my website after launch?",
+    q: "Will you maintain my website or app after launch?",
     a: "Yes, and we encourage it. Our Maintenance & Support covers regular backups, security and uptime monitoring, performance checks, bug fixes and content updates.",
   },
   {
@@ -523,8 +635,8 @@ export const FAQS = [
     a: "Absolutely. We audit your current site, keep what works, fix what doesn't and rebuild it to look modern, load fast and convert better.",
   },
   {
-    icon: "worldwide",
-    q: "Do you work with clients outside India?",
-    a: "Yes. We've delivered websites for clients in India, the UK, Qatar and Dubai. Our process works fully online, so distance is never a barrier.",
+    icon: "partnership",
+    q: "Do you build for agencies and their clients?",
+    a: "Yes. We are the web partner for agencies such as Hiwaga Makers and Between Global. They lead on strategy and marketing, and we design, build and support what their clients need online.",
   },
 ];
