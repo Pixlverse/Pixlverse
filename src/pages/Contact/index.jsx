@@ -38,7 +38,7 @@ const Contact = () => {
     setV((old) => ({
       ...old,
       enquiryType: old.enquiryType || tried.enquiry,
-      message: old.message || `We'd like ${tried.ask} for ${tried.business}.`,
+      message: old.message || `Our idea: ${tried.business}. We'd like to talk about ${tried.ask}.`,
     }));
   }, [tried]);
 

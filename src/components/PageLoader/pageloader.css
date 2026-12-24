@@ -8,15 +8,23 @@
   /* above the navbar (1000) and the scroll progress bar (1200) */
   z-index: 3000;
   overflow: hidden;
+  background: var(--deep);
+  transition: opacity 0.3s;
 }
-/* two doors that meet down the middle of the "l" */
-.page-loader-door { position: absolute; top: 0; bottom: 0; overflow: hidden; background: var(--deep); will-change: transform; }
-.page-loader-door:first-child { left: 0; width: var(--line-x); }
-.page-loader-door:last-child { left: var(--line-x); right: 0; }
-.page-loader-door img { position: absolute; top: calc(50% - var(--w) * 0.1263); width: var(--w); max-width: none; height: auto; }
-.page-loader-door:first-child img { left: calc(100% - var(--w) * 0.3642); }
-.page-loader-door:last-child img { left: calc(var(--w) * -0.3642); }
-/* each door carries half of the beam on its edge */
-.page-loader-door i { position: absolute; top: calc(50% - var(--w) * 0.1263); width: calc(var(--w) * 0.0158); height: calc(var(--w) * 0.2); background: linear-gradient(90deg, var(--hi), var(--hi-pale)); }
-.page-loader-door:first-child i { right: 0; }
-.page-loader-door:last-child i { left: 0; background: linear-gradient(90deg, var(--hi-pale), var(--hi)); }
+/* two halves that meet down the middle of the "l" */
+.page-loader-half { position: absolute; top: 0; bottom: 0; overflow: hidden; }
+.page-loader-half:first-child { left: 0; width: var(--line-x); }
+.page-loader-half:nth-child(2) { left: var(--line-x); right: 0; }
+.page-loader-half img { position: absolute; top: calc(50% - var(--w) * 0.1263); width: var(--w); max-width: none; height: auto; }
+.page-loader-half:first-child img { left: calc(100% - var(--w) * 0.3642); }
+.page-loader-half:nth-child(2) img { left: calc(var(--w) * -0.3642); }
+/* each half carries half of the beam on its edge */
+.page-loader-half i { position: absolute; top: calc(50% - var(--w) * 0.1263); width: calc(var(--w) * 0.0158); height: calc(var(--w) * 0.2); background: linear-gradient(90deg, var(--hi), var(--hi-pale)); }
+.page-loader-half:first-child i { right: 0; }
+.page-loader-half:nth-child(2) i { left: 0; background: linear-gradient(90deg, var(--hi-pale), var(--hi)); }
+/* while the page is being built, the canvas is all that is left of the curtain */
+.page-loader canvas { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+.page-loader .page-loader-glow { inset: 0 auto auto 0; image-rendering: pixelated; }
+.page-loader[data-building] { background: none; pointer-events: none; }
+.page-loader[data-building] canvas { visibility: visible; }
+.page-loader[data-building] .page-loader-half { display: none; }

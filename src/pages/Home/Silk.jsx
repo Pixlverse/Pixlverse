@@ -26,8 +26,8 @@ void main(){
   float shine=pow(max(dot(reflect(-l,n),vec3(0.,0.,1.)),0.),26.);
   vec3 blue=mix(vec3(.03,.09,.18),vec3(.2,.47,.78),lit*lit);
   vec3 c=blue+vec3(.95,.8,.5)*shine*.34;
-  // quieter behind the words, and gone before the next section
-  float a=mix(.3,.85,smoothstep(.12,.68,uv.x))*smoothstep(0.,.34,uv.y);
+  // quieter behind the words in the middle, and gone before the next section
+  float a=mix(.34,.88,smoothstep(.14,.5,abs(uv.x-.5)))*smoothstep(0.,.34,uv.y);
   gl_FragColor=vec4(c*a,a);
 }`;
 
