@@ -1,127 +1,60 @@
-.about-split {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: clamp(32px, 5vw, 64px);
-}
+/* About: the pieces that belong to this page. Shared parts are in styles/theme.css. */
+.ab-name { display: block; width: 100%; height: clamp(120px, 25vw, 330px); margin-top: 34px; touch-action: pan-y; }
 
-.about-media img {
-  width: 100%;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-  border: 1px solid var(--border);
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
+/* ---------- one site, both sides ---------- */
+.ab-story > div > p { max-width: 52ch; }
+.ab-story .sv-link { color: var(--text); }
+.ab-sides { --cut: 62%; position: relative; margin: 0; aspect-ratio: 1400 / 720; border-radius: 11px; overflow: hidden; background: var(--deep); box-shadow: 0 30px 70px rgb(var(--shade) / 0.6), 0 0 0 1px rgba(255, 255, 255, 0.15); cursor: ew-resize; touch-action: pan-y; }
+.ab-sides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 calc(100% - var(--cut)) 0 0); }
+.ab-sides pre { position: absolute; inset: 0 auto 0 var(--cut); margin: 0; padding: 22px 24px; -webkit-mask: linear-gradient(#000 62%, transparent 86%); mask: linear-gradient(#000 62%, transparent 86%); font: 500 clamp(0.42rem, 0.86vw, 0.74rem)/1.52 ui-monospace, Menlo, Consolas, monospace; color: #b9d6f3; }
+.ab-sides > i { position: absolute; top: 0; bottom: 0; left: var(--cut); width: 2px; margin-left: -1px; background: var(--hi); box-shadow: 0 0 22px rgb(var(--spark) / 0.9); }
+.ab-sides figcaption span { position: absolute; bottom: 12px; left: var(--cut); padding: 3px 12px; font-size: 0.86rem; font-weight: 600; line-height: 1.4; }
+.ab-sides figcaption span:first-child { translate: -100% 0; background: var(--hi); color: var(--deep); border-radius: 12px 0 0 3px; }
+.ab-sides figcaption span:last-child { background: #17395d; color: #fff; border-radius: 0 3px 12px 0; }
 
-.about-text h2 {
-  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
-  margin: 16px 0 16px;
-}
-.about-text p {
-  color: var(--muted);
-  margin-bottom: 16px;
-  font-size: 1.02rem;
-}
-.about-quote {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.2rem !important;
-  color: #cbb1ff !important;
-  border-left: 3px solid #8a5cff;
-  padding-left: 18px;
-}
+/* ---------- read along ---------- */
+.sv .ab-small { font-size: 1.15rem; color: var(--hi); }
+.ab-read { max-width: 32em; margin-top: 12px; font-size: clamp(1.45rem, 3vw, 2.35rem); font-weight: 500; line-height: 1.28; letter-spacing: -0.02em; }
+.ab-read span { transition: opacity 0.35s; }
+.ab-read span[data-on="false"] { opacity: 0.32; }
 
-/* Stats */
-/* The trust figures are now <StatCircles>, which carries its own styles. */
+/* ---------- sectors ---------- */
+.ab-near .container > p { margin-top: 14px; color: var(--soft); }
+.ab-flow { display: block; width: 100%; height: clamp(190px, 21vw, 300px); margin: 14px 0 22px; touch-action: pan-y; }
+/* the same words as text, for search engines and screen readers */
+.ab-sectors { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* Industries served */
-/* The sector strip is now <SectorMarquee>, which carries its own styles. */
+/* ---------- values ---------- */
 
-/* Values */
-.about-values {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+/* ---------- values: the word we keep lands on the one we don't ---------- */
+.ab-press { container-type: inline-size; text-align: center; }
+.ab-press ul { display: grid; margin: 14px 0 0; padding: 0; list-style: none; }
+.ab-press li { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: flex-end; opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0.35s; }
+.ab-press li[data-on="true"] { opacity: 1; visibility: visible; transition-delay: 0.2s; }
+.ab-press h3 { --size: min(18.5cqw, 172cqw / var(--fit)); position: relative; padding-bottom: calc(var(--size) * 0.3); font-size: var(--size); line-height: 1; letter-spacing: -0.055em; white-space: nowrap; }
+.ab-press h3 span { display: block; }
+.ab-press h3 i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ab-press h3 span:first-child { background: linear-gradient(#fff 35%, var(--hi)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.17em; margin-bottom: -0.17em; }
+.ab-press h3 span:last-child { position: absolute; inset: auto 0 0.05em; line-height: 0.95; color: rgb(var(--line) / 0.75); transform: scaleY(0.27); transform-origin: 50% 100%; }
+.ab-press li p { max-width: 56ch; margin: 22px auto 0; font-size: 1.15rem; color: var(--soft); }
+.ab-press .sv-ticks { max-width: 420px; margin-inline: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .ab-press li[data-on="true"] h3 span:first-child { animation: ab-land 1.5s 0.2s both; }
+  .ab-press li[data-on="true"] h3 span:last-child { animation: ab-squash 1.5s 0.2s both; }
+  .ab-press li[data-on="true"] p { animation: ab-say 0.6s 1.1s both; }
 }
-/* White cards on the dark band. The accent is a wash rising from the bottom
-   and a tint behind the icon — enough colour to tell the three apart, not
-   enough to turn them into three coloured blocks. */
-.value-card {
-  position: relative;
-  overflow: hidden;
-  padding: 28px 26px 30px;
-  border-radius: var(--radius);
-  background: linear-gradient(
-    170deg,
-    #ffffff 46%,
-    color-mix(in srgb, var(--accent) 10%, #ffffff) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.4);
-  transition: box-shadow 0.35s ease;
+@keyframes ab-land {
+  0%, 34% { transform: translateY(-34%); opacity: 0; animation-timing-function: cubic-bezier(0.5, 0, 0.85, 0.5); }
+  58% { transform: translateY(6%); opacity: 1; animation-timing-function: ease-out; }
+  76% { transform: translateY(-2.5%); animation-timing-function: ease-in-out; }
+  100% { transform: none; }
 }
-@supports not (color: color-mix(in srgb, red, blue)) {
-  .value-card { background: #fff; }
+@keyframes ab-squash {
+  0% { transform: scaleY(0.94); opacity: 0; }
+  18%, 48% { transform: scaleY(0.94); opacity: 1; animation-timing-function: cubic-bezier(0.3, 0.4, 0.5, 1); }
+  58% { transform: scaleY(0.19); animation-timing-function: ease-out; }
+  76% { transform: scaleY(0.31); animation-timing-function: ease-in-out; }
+  100% { transform: scaleY(0.27); }
 }
-.value-card:hover { box-shadow: 0 30px 62px rgba(0, 0, 0, 0.5); }
-
-.value-head {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 12px;
-}
-
-/* the icon sits on a soft disc of its own accent rather than a solid chip */
-.value-icon {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 13px;
-  font-size: 1.05rem;
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 13%, transparent);
-  transition: transform 0.3s ease;
-}
-@supports not (color: color-mix(in srgb, red, blue)) {
-  .value-icon { background: var(--bg-tint); }
-}
-.value-card:hover .value-icon { transform: translateY(-2px) rotate(-6deg); }
-
-.value-card h3 {
-  color: var(--ink);
-  font-size: 1.12rem;
-  line-height: 1.3;
-  margin: 0;
-}
-.value-card p {
-  color: var(--muted);
-  font-size: 0.95rem;
-  line-height: 1.65;
-}
-
-/* CTA */
-.about-cta {
-  text-align: center;
-  max-width: 640px;
-  margin: 0 auto;
-  background: var(--bg-tint);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: clamp(40px, 6vw, 64px) 32px;
-}
-.about-cta h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); margin-bottom: 14px; }
-.about-cta p { color: var(--muted); margin-bottom: 26px; }
-
-@media (max-width: 900px) {
-  .about-split { grid-template-columns: 1fr; }
-  .about-split--reverse .about-media { order: -1; }
-  .about-text { text-align: center; }
-  .about-quote { border-left: 0; padding-left: 0; }
-  .about-values { grid-template-columns: 1fr; }
-}
-@media (max-width: 480px) {
-}
+@keyframes ab-say { from { opacity: 0; } }
+@media (max-width: 900px) { .ab-press h3 { --size: min(26cqw, 176cqw / var(--fit)); } .ab-press li p { font-size: 1.05rem; margin-top: 16px; } }

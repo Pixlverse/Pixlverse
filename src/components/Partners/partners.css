@@ -1,0 +1,37 @@
+/* Three panels cut to fit each other: an agency either side, and us between them. */
+.sv-pair > .sv-lock-lead { max-width: 62ch; color: var(--soft); }
+.sv-lock { --tip: 38px; display: grid; grid-template-columns: 1fr 1.04fr 1fr; margin-top: 40px; overflow-x: clip; }
+.sv-lock > li { --cut: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%); position: relative; padding: 36px calc(var(--tip) + 20px) 36px 32px; background: linear-gradient(170deg, rgb(var(--line) / 0.17), rgb(var(--line) / 0.07)); clip-path: var(--cut); }
+.sv-lock > li:last-child { --cut: polygon(var(--tip) 0, 100% 0, 100% 100%, var(--tip) 100%, 0 50%); padding: 36px 32px 36px calc(var(--tip) + 28px); }
+/* ours is the deep one, edged in gold where the others meet it */
+.sv-lock > li:nth-child(2) { --cut: polygon(0 0, 100% 0, calc(100% - var(--tip)) 50%, 100% 100%, 0 100%, var(--tip) 50%); z-index: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 calc(8px - var(--tip)); padding: 36px calc(var(--tip) + 18px); background: linear-gradient(var(--hi), var(--hi-2)); text-align: center; }
+.sv-lock > li:nth-child(2)::before { content: ""; position: absolute; inset: 0 3px; z-index: -1; clip-path: var(--cut); background: radial-gradient(75% 70% at 50% 0, rgb(var(--glow-a) / 0.3), transparent), linear-gradient(#0d2444, #091930); }
+.sv-lock h3 { display: flex; align-items: center; height: 58px; }
+.sv-lock h3 img { width: 200px; height: auto; }
+.sv-lock > li:nth-child(2) h3 img { width: 214px; }
+.sv-lock p { color: var(--soft); }
+.sv-lock .sv-lock-kind { margin: 16px 0 6px; font-size: 1.12rem; font-weight: 600; color: var(--hi); }
+.sv-lock > li:nth-child(2) .sv-lock-kind { color: #fff; }
+.sv-lock ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 18px; margin-bottom: 22px; color: #e3eefa; }
+.sv-lock .sv-lock-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 14px; }
+.sv-lock-links a { color: var(--text); font-weight: 600; border-bottom: 1px solid var(--hi-2); }
+.sv-lock-links a:hover { color: var(--hi); }
+
+/* the outer pieces slide home as the section scrolls into view */
+@supports (animation-timeline: view()) {
+  @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+    .sv-lock > li:nth-child(odd) { animation: sv-lock-in linear both; animation-timeline: view(); animation-range: entry 20% cover 42%; }
+    .sv-lock > li:first-child { --from: -90px; }
+    .sv-lock > li:last-child { --from: 90px; }
+  }
+}
+@keyframes sv-lock-in { from { transform: translateX(var(--from)); opacity: 0.3; } }
+
+@media (max-width: 900px) {
+  .sv-lock { --tip: 22px; grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
+  .sv-lock > li { --cut: polygon(0 0, 100% 0, 100% calc(100% - var(--tip)), 50% 100%, 0 calc(100% - var(--tip))); padding: 26px 22px calc(var(--tip) + 24px); }
+  .sv-lock > li:last-child { --cut: polygon(0 var(--tip), 50% 0, 100% var(--tip), 100% 100%, 0 100%); padding: calc(var(--tip) + 22px) 22px 28px; }
+  .sv-lock > li:nth-child(2) { --cut: polygon(0 0, 50% var(--tip), 100% 0, 100% 100%, 50% calc(100% - var(--tip)), 0 100%); margin: calc(7px - var(--tip)) 0; padding: calc(var(--tip) + 22px) 22px calc(var(--tip) + 26px); }
+  .sv-lock > li:nth-child(2)::before { inset: 3px 0; }
+  .sv-lock h3 img { width: 176px; }
+}

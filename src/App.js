@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useState } from "react";
 import {
   BrowserRouter as Router,
   Routes,
@@ -32,13 +32,17 @@ import Contact from "./pages/Contact";
    measurement of anything real. Kept short: the curtain covers the page, so
    every millisecond it stays up is added to Largest Contentful Paint, which
    Google measures. */
-const SPLASH_MS = 700;
+const SPLASH_MS = 900;
 
 const AnimatedRoutes = () => {
   const location = useLocation();
-  /* the prerenderer waits for the page to settle; a 2s curtain would be
-     what it captured */
-  const [loading, setLoading] = useState(!IS_PRERENDER);
+  /* Starts down so the first render matches the prerendered HTML, otherwise
+     React throws that HTML away and rebuilds the page. It goes up before the
+     next paint. The prerenderer never raises it, or it would capture it. */
+  const [loading, setLoading] = useState(false);
+  useLayoutEffect(() => {
+    if (!IS_PRERENDER) setLoading(true);
+  }, []);
 
   /* First load only. Moving between routes is instant, and putting a curtain
      over every internal navigation made the site feel slower than it is. */

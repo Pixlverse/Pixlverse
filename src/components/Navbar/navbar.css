@@ -66,6 +66,8 @@
 
 /* ---------- links ---------- */
 .nav-menu {
+  position: relative;
+  z-index: 0;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -91,16 +93,9 @@
 }
 .nav-link.active { color: #fff; font-weight: 600; }
 
-/* the sliding indicator shared across routes via layoutId */
-.nav-active-pill {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.13);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  pointer-events: none;
-}
+/* the sticky highlight behind the links; StickyPill.jsx draws it */
+.nav-ink { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.nav-sticky { display: block; width: 100%; height: 100%; overflow: visible; }
 
 /* ---------- right-hand actions ---------- */
 .nav-actions {
@@ -221,7 +216,8 @@
     padding: 13px 16px;
     border-radius: 16px;
   }
-  .nav-active-pill { border-radius: 16px; }
+  .nav-ink { display: none; }
+  .nav-link.active { background: linear-gradient(#3f7fc2, #1f5592); }
 
   .nav-cta-item { margin-top: 8px; }
   .nav-cta { display: block; width: 100%; text-align: center; padding: 14px 22px; }

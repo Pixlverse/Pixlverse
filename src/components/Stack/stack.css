@@ -1,0 +1,27 @@
+/* The tools we build with: three rows of logos that fill with colour when in use. */
+.sv-builds { display: flex; flex-wrap: wrap; gap: 4px 30px; margin-bottom: 22px; }
+.sv .sv-builds button { padding: 4px 0; font-size: 1.25rem; font-weight: 600; color: var(--soft); background: linear-gradient(var(--hi), var(--hi)) 0 100% / 0 2px no-repeat; transition: background-size 0.4s var(--ease), color 0.25s; }
+.sv .sv-builds button:hover { color: var(--text); }
+.sv .sv-builds button[aria-pressed="true"] { color: var(--hi); background-size: 100% 2px; }
+.sv-tools > div { display: grid; grid-template-columns: 190px 1fr; align-items: center; padding: 22px 0; }
+.sv-tools > div + div { border-top: 1px solid rgb(var(--line) / 0.18); }
+.sv-tools h3 { font-size: 1.05rem; font-weight: 500; color: var(--soft); }
+.sv-tools ul { display: grid; grid-template-columns: repeat(6, 1fr); margin: 0; padding: 0; list-style: none; }
+.sv-tools li { display: grid; justify-items: center; gap: 10px; font-size: 0.95rem; white-space: nowrap; color: rgb(var(--line) / 0.75); transition: color 0.5s; }
+.sv-tools li > span { position: relative; width: 54px; height: 54px; transition: transform 0.7s var(--ease); }
+.sv-tools img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.sv-tools img:first-child { filter: grayscale(1) brightness(1.15); opacity: 0.3; }
+.sv-tools img:last-child { clip-path: inset(100% -4px -4px); transition: clip-path 0.4s var(--ease); }
+.sv-tools li[data-on="true"] { color: #fff; }
+.sv-tools li[data-on="true"] > span { transform: scale(1.12); }
+.sv-tools li[data-on="true"] img:last-child { clip-path: inset(-4px); transition: clip-path 0.9s calc(var(--n) * 0.07s) var(--ease); }
+@media (max-width: 900px) {
+  .sv-stack-head p { display: none; }
+  .sv-builds { gap: 2px 20px; margin-bottom: 8px; }
+  .sv .sv-builds button { font-size: 1.05rem; }
+  .sv-tools > div { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 14px 0; }
+  .sv-tools ul { grid-template-columns: repeat(3, 1fr); row-gap: 12px; padding-right: 46px; }
+  .sv-tools li { gap: 6px; font-size: 0.86rem; }
+  .sv-tools li > span { width: 38px; height: 38px; }
+}
+@media (prefers-reduced-motion: reduce) { .sv-tools :is(li, span, img) { transition: none !important; } }

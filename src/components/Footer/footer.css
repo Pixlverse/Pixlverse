@@ -22,9 +22,6 @@
 
 /* main grid */
 .footer-main {
-  /* the removed banner carried the rule that separated the footer from the
-     page; the grid takes it over */
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
   position: relative;
   display: grid;
   grid-template-columns: 1.6fr 1fr 1fr 1fr;

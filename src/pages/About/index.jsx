@@ -1,162 +1,104 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import PageHero from "../../components/PageHero";
-import Reveal from "../../components/Reveal";
-import CtaRadar from "../../components/CtaRadar";
-import SectorMarquee from "../../components/SectorMarquee";
-import StatCircles from "../../components/StatCircles";
-import ServiceIcon from "../../components/ServiceIcon";
-import TiltCard from "../../components/TiltCard";
 import SEO from "../../components/SEO";
+import EndHorizon from "../../components/EndHorizon";
+import PixelName from "./PixelName";
+import BothSides from "./BothSides";
+import ReadAlong from "./ReadAlong";
+import SectorFlow from "./SectorFlow";
+import PressedValues from "./PressedValues";
+import Stack from "../../components/Stack";
 import "./about.css";
-import { FaArrowRight } from "react-icons/fa";
-import { STATS, VALUES, SECTORS } from "../../data/site";
+import { SITE } from "../../data/site";
 import { organizationSchema, breadcrumbSchema } from "../../seo/schema";
 
-const About = () => {
-  return (
-    <>
-      <SEO
-        title="About Pixlverse | Web Design Studio in Kerala, India"
-        description="Meet Pixlverse, a Kerala web design studio building fast, SEO-ready websites for clients in India, the UK, Qatar and Dubai since 2023."
-        path="/about"
-        jsonLd={[
-          organizationSchema,
-          breadcrumbSchema([
-            { name: "Home", path: "/" },
-            { name: "About", path: "/about" },
-          ]),
-        ]}
-      />
-
-      <main>
-        <PageHero
-          title="About Pixlverse: A Web Design Studio Built on Craft and Care"
-          subtitle="We build websites that work as hard as you do. They look sharp, load fast and bring in customers."
-        />
-
-        {/* Story */}
-        <section className="section section--flush-top">
-          <div className="container about-split">
-            <Reveal className="about-media" direction="right">
-              <img
-                src="/images/sl3.webp"
-                alt="The Pixlverse team designing a website in Kerala"
-              />
-            </Reveal>
-            <Reveal className="about-text" direction="left" delay={0.1}>
-              <h2>A Studio Built on Craft and Care</h2>
-              <p>
-                Pixlverse began in <strong>2023</strong> with a simple belief: a
-                website should be both well-designed and well-built. Too many
-                agencies do one and neglect the other. So every project we take
-                on balances clean, maintainable code with thoughtful, user-first
-                design, giving your visitors a smooth, fast and memorable
-                experience.
-              </p>
-              <p>
-                Since then, we've worked with clients across India, the UK,
-                Qatar and Dubai, turning ideas into websites that drive real
-                results. Whether you need a brand-new site or want to improve an
-                existing one, our work doesn't end at launch. We keep your
-                website secure, current and ahead of the curve.
-              </p>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* Philosophy */}
-        <section className="section section--dark">
-          <div className="container about-split about-split--reverse">
-            <Reveal className="about-media" direction="left">
-              <img
-                src="/images/sl5.webp"
-                alt="Pixlverse web design and development work"
-              />
-            </Reveal>
-            <Reveal className="about-text" direction="right" delay={0.1}>
-              <h2>Your Website Is Your Digital Brochure</h2>
-              <p>
-                For most customers, your website is the first impression. It's
-                your digital brochure, working 24/7 to show what you do and why
-                you're the right choice. Our job is to make sure it reflects
-                your vision and communicates your value clearly to the people
-                you want to reach.
-              </p>
-              <p className="about-quote">
-                "Your idea. We turn it into a digital brochure."
-              </p>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* Impact */}
-        <section className="section">
-          <div className="container">
-            <Reveal className="section-head">
-              <h2>Trusted by Businesses Near and Far</h2>
-              <p>
-                Our clients span technology, finance, healthcare, education,
-                consulting, logistics, real estate, legal, restaurants, travel
-                and e-commerce, across four countries.
-              </p>
-            </Reveal>
-
-            <StatCircles items={STATS} />
-
-            <SectorMarquee items={SECTORS} />
-          </div>
-        </section>
-
-        {/* Values */}
-        <section className="section section--soft">
-          <div className="container">
-            <Reveal className="section-head">
-              <h2>The Values Behind Every Build</h2>
-            </Reveal>
-            <div className="about-values">
-              {VALUES.map((v, i) => (
-                <TiltCard
-                  key={v.title}
-                  /* no `card` class — that carries the white fill the dark
-                     bands override it to, and these are glass */
-                  className="value-card"
-                  delay={i * 0.08}
-                  style={{ "--accent": v.color }}
-                >
-                  <div className="value-head">
-                    <span className="value-icon">
-                      <ServiceIcon name={v.icon} />
-                    </span>
-                    <h3>{v.title}</h3>
-                  </div>
-                  <p>{v.text}</p>
-                </TiltCard>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="section">
-          <div className="container">
-            <Reveal className="cta-box" direction="up">
-              <CtaRadar />
-              <h2>Not Sure Where to Start? We'll Help.</h2>
-              <p>
-                Planning a website can feel overwhelming. Tell us about your
-                business and we'll help you set clear goals, shape a strategy
-                and build a site that grows with you.
-              </p>
-              <Link to="/contact" className="btn btn--primary">
-                Talk to us <FaArrowRight />
-              </Link>
-            </Reveal>
-          </div>
-        </section>
-      </main>
-    </>
-  );
+const aboutSchema = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  url: `${SITE.url}/about`,
+  name: "About Pixlverse",
+  mainEntity: { "@id": `${SITE.url}/#organization` },
 };
+
+const About = () => (
+  <>
+    <SEO
+      title="About Pixlverse | Web & App Product Studio"
+      description="Meet Pixlverse, a digital product studio where design and development sit together. We turn ideas into websites, web apps and mobile apps, since 2023."
+      path="/about"
+      jsonLd={[
+        organizationSchema,
+        aboutSchema,
+        breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+        ]),
+      ]}
+    />
+
+    <main className="sv">
+      <section className="container sv-top">
+        <div className="sv-open">
+          <h1>A Product Studio Built on Craft and Care</h1>
+          <p>
+            We turn ideas into websites, apps and software that look sharp, run
+            fast and earn their place in people's day.
+          </p>
+        </div>
+        <PixelName />
+      </section>
+
+      <section className="sv-section">
+        <div className="container sv-pair ab-story">
+          <div>
+            <h2>Well Designed and Well Built</h2>
+            <p>
+              Pixlverse began in 2023 with a simple belief: a digital
+              product should be both. Too many agencies do one and neglect the other, so every
+              project we take on balances thoughtful, user-first design with
+              clean, maintainable code.
+            </p>
+            <p>
+              Since then we've worked with clients across India, the UK, Qatar,
+              the UAE and Sweden. Whether you have a rough idea or a product that needs to be better, <Link to="/services#maintenance-support" className="sv-link">we stay on after launch</Link> to
+              keep it secure and current.
+            </p>
+            <p>
+              We're also the build team behind agencies such as Hiwaga Makers and
+              Between Global, <Link to="/projects#partners" className="sv-link">building for their clients</Link>.
+            </p>
+          </div>
+          <BothSides />
+        </div>
+      </section>
+
+      <section className="sv-section">
+        <div className="container">
+          <h2 className="ab-small">Every Product Starts as a Sentence</h2>
+          <ReadAlong text="It might be a website that finally explains what you do, an app your customers open every day, or a tool that gives your team its afternoons back. Our job is to ask the right questions, keep what matters and build something people are glad to use." />
+        </div>
+      </section>
+
+      <section className="sv-section ab-near">
+        <div className="container">
+          <h2>Trusted by Businesses Near and Far</h2>
+          <p>25+ websites launched, with clients in five countries and eleven sectors.</p>
+        </div>
+        <SectorFlow />
+        <div className="container"><Link to="/projects" className="sv-link">See the websites we've built</Link></div>
+      </section>
+
+      <Stack />
+
+      <section className="sv-section"><PressedValues /></section>
+
+      <EndHorizon
+        title="Not Sure Where to Start? We'll Help."
+        text="Tell us about your business or your idea, and we'll help you set clear goals and plan a product that grows with you."
+        action="Talk to us"
+      />
+    </main>
+  </>
+);
 
 export default About;

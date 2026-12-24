@@ -1,7 +1,7 @@
 {
   "short_name": "Pixlverse",
-  "name": "Pixlverse — Website Design & Development, Kerala",
-  "description": "Elegant, high-performing, SEO-optimised websites for businesses across India and beyond.",
+  "name": "Pixlverse: Digital Product Studio",
+  "description": "Websites, web apps and mobile apps, from idea to product, for clients worldwide.",
   "icons": [
     {
       "src": "images/web-app-manifest-192x192.png",
@@ -18,6 +18,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#7b3fe4",
-  "background_color": "#ffffff"
+  "theme_color": "#0b1c33",
+  "background_color": "#0b1c33"
 }

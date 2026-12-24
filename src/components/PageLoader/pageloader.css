@@ -1,28 +1,22 @@
+/* The wordmark image is 475 x 120. Its "l" is centred at 173 across, 14 wide
+   and 95 tall, and the numbers below are those proportions of its width. */
 .page-loader {
+  --w: min(400px, 72vw);
+  --line-x: calc(50% - var(--w) * 0.1358);
   position: fixed;
   inset: 0;
   /* above the navbar (1000) and the scroll progress bar (1200) */
   z-index: 3000;
-  display: grid;
-  place-items: center;
-  /* the hero's own ground, so lifting the curtain is a dissolve rather than a
-     jump from one colour to another */
-  background:
-    radial-gradient(70% 58% at 6% 0%, rgba(123, 63, 228, 0.32), transparent 72%),
-    radial-gradient(62% 52% at 96% 8%, rgba(180, 63, 143, 0.22), transparent 70%),
-    var(--bg-ink);
+  overflow: hidden;
 }
-
-.page-loader-mark {
-  /* the mark scales toward the viewer on exit; without this the browser can
-     snap it to whole pixels mid-transform and the glow judders */
-  will-change: transform, opacity;
-  transform-origin: 50% 50%;
-}
-
-.page-loader-mark {
-  /* the mark scales toward the viewer on exit; without this the browser can
-     snap it to whole pixels mid-transform and the glow judders */
-  will-change: transform, opacity;
-  transform-origin: 50% 50%;
-}
+/* two doors that meet down the middle of the "l" */
+.page-loader-door { position: absolute; top: 0; bottom: 0; overflow: hidden; background: var(--deep); will-change: transform; }
+.page-loader-door:first-child { left: 0; width: var(--line-x); }
+.page-loader-door:last-child { left: var(--line-x); right: 0; }
+.page-loader-door img { position: absolute; top: calc(50% - var(--w) * 0.1263); width: var(--w); max-width: none; height: auto; }
+.page-loader-door:first-child img { left: calc(100% - var(--w) * 0.3642); }
+.page-loader-door:last-child img { left: calc(var(--w) * -0.3642); }
+/* each door carries half of the beam on its edge */
+.page-loader-door i { position: absolute; top: calc(50% - var(--w) * 0.1263); width: calc(var(--w) * 0.0158); height: calc(var(--w) * 0.2); background: linear-gradient(90deg, var(--hi), var(--hi-pale)); }
+.page-loader-door:first-child i { right: 0; }
+.page-loader-door:last-child i { left: 0; background: linear-gradient(90deg, var(--hi-pale), var(--hi)); }

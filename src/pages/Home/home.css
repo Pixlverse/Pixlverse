@@ -1,785 +1,182 @@
-/* ======================= HERO + SERVICES STAGE =======================
-   The hero and the Services band are one backdrop, not two that have to be
-   matched at a seam. Every gradient below is positioned against the combined
-   height of both sections, and the node canvas is a single layer spanning the
-   whole thing, so nothing lines up at the boundary because there is nothing
-   to line up. */
-.hero-stage {
-  position: relative;
-  /* An ink-to-charcoal ramp with --violet and --plum as low-alpha accents
-     rather than a saturated field. Two pairs of blooms: a bright one across
-     the hero, and a much fainter one carrying the same colours down through
-     the Services band so the lower half never goes dead flat. */
-  background:
-    radial-gradient(50% 30% at 6% 1%, rgba(123, 63, 228, 0.44) 0%, transparent 62%),
-    radial-gradient(46% 28% at 96% 11%, rgba(180, 63, 143, 0.30) 0%, transparent 60%),
-    radial-gradient(44% 26% at 8% 70%, rgba(123, 63, 228, 0.18) 0%, transparent 66%),
-    radial-gradient(40% 24% at 94% 90%, rgba(180, 63, 143, 0.13) 0%, transparent 66%),
-    linear-gradient(
-      180deg,
-      var(--bg-ink) 0%,
-      var(--bg-dark) 26%,
-      var(--bg-dark) 100%
-    );
-}
-/* both bands sit on the shared stage, so neither paints its own ground */
-.hero-stage > .hero,
-.hero-stage > .section--dark { background: none; }
+/* Home: the pieces that belong to this page. Shared parts are in styles/theme.css. */
 
-/* ============================ HERO ============================ */
-.hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  min-height: 100svh;
-  display: flex;
-  align-items: center;
-  /* the navbar floats clear of the page, so the hero has to leave room for
-     the pill plus a gap beneath it rather than just clearing its height */
-  padding: clamp(152px, 19vh, 215px) 0 clamp(56px, 9vh, 100px);
-  color: #fff;
-}
+/* ---------- hero ---------- */
+.hm-page { position: relative; }
+.hm-silk { position: absolute; z-index: -1; left: 0; top: 0; width: 100%; height: 860px; pointer-events: none; }
+/* the opening is set 10% larger than the rest of the page */
+@media (min-width: 901px) { .hm-pitch { zoom: 1.1; } }
+.hm-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr); gap: 46px; align-items: start; padding-bottom: 44px; }
+.hm-pitch > p { max-width: 50ch; margin: 18px 0 22px; color: var(--soft); font-size: 1.05rem; }
+.hm-try { display: flex; align-items: stretch; max-width: 480px; padding: 6px; border-radius: 26px 8px 26px 8px; background: rgb(var(--shade) / 0.5); box-shadow: inset 0 0 0 1.5px rgb(var(--line) / 0.38); transition: box-shadow 0.25s; }
+.hm-try:focus-within { box-shadow: inset 0 0 0 1.5px var(--hi); }
+.hm-try label { flex: 1; min-width: 0; padding: 5px 8px 4px 18px; cursor: text; }
+.hm-try span { display: block; font-size: 0.8rem; line-height: 1.3; color: var(--soft); }
+.hm-try input { width: 100%; padding: 0; border: 0; outline: 0; background: none; color: var(--text); font: 600 1.12rem/1.4 "Familjen Grotesk", system-ui, sans-serif; }
+/* the box around it shows the focus */
+.sv .hm-try input:is(:focus, :focus-visible) { outline: 0; box-shadow: none; }
+.hm-try input::placeholder { color: rgb(var(--line) / 0.6); font-weight: 500; }
+.hm-try .sv-btn { display: grid; place-items: center; white-space: nowrap; }
+.hm-kinds { display: flex; flex-wrap: wrap; gap: 4px 17px; margin-top: 14px; }
+.sv .hm-kinds button { padding: 4px 0; color: var(--soft); font-weight: 500; background: linear-gradient(var(--hi), var(--hi)) 0 100% / 0 2px no-repeat; transition: background-size 0.4s var(--ease), color 0.25s; }
+.sv .hm-kinds button:hover { color: var(--text); }
+.sv .hm-kinds button[aria-pressed="true"] { color: var(--hi); background-size: 100% 2px; }
 
-/* older browsers without svh: 100vh is close enough */
-@supports not (min-height: 100svh) {
-  .hero { min-height: 100vh; }
-}
+/* the two screens; what is on them is in components/SiteSketch */
+.hm-live { --x: 0; --y: 0; perspective: 1700px; }
+.hm-live > div { position: relative; padding-bottom: 34px; transform-style: preserve-3d; transform: rotateY(calc(-11deg + var(--x) * 9deg)) rotateX(calc(4deg - var(--y) * 7deg)); transition: transform 0.7s var(--ease); }
+.hm-live > p { position: relative; z-index: 1; margin-top: 12px; text-align: right; font-size: 0.93rem; color: var(--soft); }
+.hm-live .ws-desk { --clear: 25cqw; }
+@media (prefers-reduced-motion: reduce) { .hm-live > div { transition: none; } }
 
-.hero-bg {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-}
+/* ---------- section heads ---------- */
+.hm-head { margin-bottom: 34px; }
+.hm-head p { margin-top: 14px; color: var(--soft); }
+.hm-head .sv-link { color: var(--text); }
 
-.hero-inner {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(34px, 6vh, 64px);
-}
+/* ---------- services: one product, layer by layer ---------- */
+.hm-layers { display: grid; grid-template-columns: 1.3fr 1fr; gap: 30px 44px; align-items: center; }
+.hm-stack { height: 420px; perspective: 1900px; display: grid; place-items: center; }
+.hm-stack > div { position: relative; width: min(400px, 74%); aspect-ratio: 400 / 206; transform-style: preserve-3d; transform: translateY(74px) rotateX(58deg) rotateZ(-34deg); }
+.hm-layer { position: absolute; inset: 0; border-radius: 10px; overflow: hidden; background: rgb(var(--glow-a) / 0.14); box-shadow: 0 0 0 1px rgb(var(--line) / 0.4); transform: translateZ(calc(var(--k) * 25px)); transition: transform 0.75s var(--ease), opacity 0.5s, background 0.5s, box-shadow 0.5s; }
+.hm-layer > * { display: block; width: 100%; height: 100%; opacity: 0.42; transition: opacity 0.5s; }
+.hm-layer[data-state="past"] { opacity: 0.1; transform: translateZ(calc(var(--k) * 25px + 90px)); }
+.hm-layer[data-state="on"] { transform: translate3d(3%, 5%, calc(var(--k) * 25px + 34px)); background: #0c2542; box-shadow: 0 0 0 1.5px var(--hi), 0 0 60px rgb(var(--glow-a) / 0.55); }
+.hm-layer[data-state="on"] > * { opacity: 1; }
+.hm-layer img { object-fit: cover; object-position: left top; }
+.hm-layer pre { margin: 0; padding: 14px 20px; font: 500 0.82rem/1.5 ui-monospace, Menlo, Consolas, monospace; color: #cfe3f8; }
+.hm-find { padding: 34px 28px; font-size: 0.92rem; color: var(--soft); }
+.hm-find i { display: block; font-style: normal; color: var(--text); }
+.hm-find b { display: block; margin: 2px 0 6px; font-size: 1.12rem; font-weight: 600; color: var(--hi); }
+.hm-layer path { fill: none; stroke: var(--hi); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.hm-layer path + path { stroke: rgb(var(--line)); }
+.hm-layer svg.hm-solid path { fill: rgb(var(--line) / 0.16); }
+.hm-was { display: grid !important; grid-template-columns: 1fr 1fr; }
+.hm-was i { background: var(--shot) left top / 200% auto no-repeat; }
+.hm-was i:first-child { filter: grayscale(1) contrast(0.7) brightness(0.55) blur(1.5px); border-right: 2px solid var(--hi); }
+.hm-was i:last-child { background-position: right top; }
+.hm-base { display: grid !important; place-content: center; grid-auto-flow: column; font-size: 1.5rem; color: var(--soft); background: repeating-linear-gradient(0deg, rgb(var(--line) / 0.18) 0 1px, transparent 1px 21px), repeating-linear-gradient(90deg, rgb(var(--line) / 0.18) 0 1px, transparent 1px 21px); }
+.hm-base b { color: var(--hi); font-weight: 600; }
 
-.hero-copy {
-  max-width: 940px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
+/* the service names round a drum that turns as you scroll */
+.hm-drum { --r: 118px; position: relative; display: grid; grid-template-rows: 286px auto; margin: 0; padding: 0 0 0 30px; list-style: none; }
+.hm-drum::before { content: ""; position: absolute; left: 0; top: 16px; height: 254px; width: 2px; background: linear-gradient(transparent, rgb(var(--line) / 0.4) 25%, var(--hi) 41%, var(--hi) 59%, rgb(var(--line) / 0.4) 75%, transparent); }
+.hm-drum li { display: contents; }
+.hm-drum h3 { grid-area: 1 / 1; place-self: center start; font-size: clamp(1.8rem, 3.1vw, 2.6rem); line-height: 1.1; white-space: nowrap; color: var(--hi); backface-visibility: hidden; transform-origin: 0 50%; transform: perspective(900px) translateZ(calc(var(--r) * -1)) rotateX(calc((var(--at) - var(--i)) * 30deg)) translateZ(var(--r)); transition: transform 0.7s var(--ease), opacity 0.5s, color 0.4s; }
+.hm-drum h3:not([data-off="0"]) { color: var(--soft); }
+.hm-drum h3[data-off="1"] { opacity: 0.55; }
+.hm-drum h3[data-off="2"] { opacity: 0.25; }
+.hm-drum h3[data-off="3"] { opacity: 0; pointer-events: none; }
+.hm-drum h3:hover { color: var(--text); }
+.hm-drum li > div { grid-area: 2 / 1; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+.hm-drum li[data-on="true"] > div { opacity: 1; pointer-events: auto; transition-delay: 0.2s; }
+.hm-drum p { max-width: 46ch; margin: 6px 0 14px; font-size: 1.05rem; color: var(--soft); }
 
-.hero-copy h1 {
-  color: #fff;
-  font-size: clamp(1.95rem, 4.4vw, 3.45rem);
-  line-height: 1.1;
-  font-weight: 800;
-  margin: 0 0 18px;
-  text-wrap: balance;
-}
+/* ---------- process: loose strands that settle into one line ---------- */
+.hm-unwind svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hm-unwind path { fill: none; stroke: rgb(var(--line) / 0.16); stroke-width: 1.1; }
+/* the finished part of the line, uncovered step by step */
+.hm-drawn { clip-path: inset(-20px calc(100% - var(--drawn) * 100%) -20px -20px); transition: clip-path 1.2s cubic-bezier(0.45, 0, 0.2, 1); }
+.hm-drawn path { stroke: rgb(var(--line) / 0.55); }
+.hm-drawn path:nth-of-type(5n + 1) { stroke: var(--hi); stroke-width: 1.7; }
+.hm-unwind circle { fill: var(--hi); filter: drop-shadow(0 0 10px rgb(var(--spark) / 0.9)); transform-origin: 1130px 86px; transform: scale(0); transition: transform 0.6s var(--ease); }
+.hm-unwind[data-done="true"] circle { transform: none; transition-delay: 0.95s; }
+.hm-unwind ol { display: flex; gap: 30px; margin: 0; padding: 0; list-style: none; }
+.hm-unwind li { position: relative; flex: 1 1 0; min-width: 0; height: 232px; padding: 52px 0 0 20px; transition: flex-grow 0.9s var(--ease); }
+.hm-unwind li[data-on="true"] { flex-grow: 3.1; }
+/* the thread each step hangs from */
+.hm-unwind li::before { content: ""; position: absolute; left: 0; top: -74px; height: 150px; width: 2px; background: linear-gradient(transparent, rgb(var(--line) / 0.45) 45%, rgb(var(--line) / 0.45)); transform-origin: 0 0; transition: height 0.7s var(--ease); }
+.hm-unwind li[data-past="true"]::before { background: linear-gradient(transparent, var(--hi-2) 45%, var(--hi-2)); }
+.hm-unwind li[data-on="true"]::before { height: 290px; background: linear-gradient(transparent, var(--hi) 35%, var(--hi) 75%, transparent); }
+.sv .hm-unwind h3 { font-size: 1.2rem; line-height: 1.05; letter-spacing: -0.02em; white-space: nowrap; color: var(--soft); transition: font-size 0.7s var(--ease), color 0.4s, letter-spacing 0.7s; }
+.hm-unwind li:not([data-on="true"]) h3:hover { color: var(--text); }
+.sv .hm-unwind li[data-on="true"] h3 { font-size: clamp(2.6rem, 4.6vw, 3.9rem); letter-spacing: -0.045em; color: var(--hi); }
+.hm-unwind h3 button { padding: 0; font: inherit; color: inherit; letter-spacing: inherit; }
+.hm-unwind p { position: absolute; left: 20px; top: 128px; width: min(500px, 35vw); font-size: clamp(1.12rem, 1.55vw, 1.32rem); line-height: 1.42; color: var(--text); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+.hm-unwind li[data-on="true"] p { opacity: 1; transition: opacity 0.5s 0.4s; }
+.hm-unwind .sv-ticks { display: none; }
+@media (max-width: 1240px) { .hm-unwind ol { gap: 14px; } .hm-unwind li { padding-left: 14px; } .hm-unwind p { left: 14px; } }
+@media (prefers-reduced-motion: reduce) { .hm-unwind * { transition: none !important; } }
 
-/* the payoff always starts its own line, so the headline breaks where it was
-   written to break instead of wherever the column happens to run out */
-.hero-accent { display: block; }
+/* ---------- work: a deck in depth ---------- */
+.hm-work { display: grid; grid-template-columns: 1fr 1.45fr; gap: 52px; align-items: center; }
+.hm-plate { position: relative; z-index: 1; }
+.hm-plate h3 { font-size: clamp(1.9rem, 3.5vw, 3rem); line-height: 1.02; }
+.hm-plate dl { display: flex; margin: 20px 0 18px; border-block: 1px solid rgb(var(--line) / 0.28); }
+.hm-plate dl div { flex: 1 1 auto; padding: 11px 14px 11px 0; }
+.hm-plate dl div + div { padding-left: 16px; border-left: 1px solid rgb(var(--line) / 0.28); }
+.hm-plate dt { font-size: 0.86rem; color: var(--soft); }
+.hm-plate dd { margin: 0; font-weight: 600; color: var(--hi); }
+.hm-plate p { margin-bottom: 22px; color: var(--soft); }
+.hm-deck { position: relative; aspect-ratio: 1400 / 860; perspective: 1400px; transform-style: preserve-3d; }
+.hm-deck img { position: absolute; left: 0; bottom: 0; width: 88%; height: auto; border-radius: 11px; box-shadow: 0 30px 70px rgb(var(--shade) / 0.65), 0 0 0 1px rgba(255, 255, 255, 0.15); z-index: calc(9 - var(--d)); transform: translate3d(calc(var(--d) * 13%), calc(var(--d) * -13%), calc(var(--d) * -170px)) rotateY(-9deg); filter: brightness(calc(1 - var(--d) * 0.28)); transition: transform 0.9s var(--ease), opacity 0.5s, filter 0.6s; }
+.hm-deck img[data-past="true"] { z-index: 10; opacity: 0; transform: translate3d(-34%, 14%, 330px) rotateY(24deg); }
 
-/* Payoff line lifts off the violet ground: white washed into the brand
-   gradient's own two colours, so no colour is invented. */
-.hero-accent {
-  color: var(--bg-tint);
-  background: linear-gradient(
-    100deg,
-    #ffffff 6%,
-    color-mix(in srgb, var(--violet) 26%, #ffffff) 54%,
-    color-mix(in srgb, var(--plum) 26%, #ffffff) 96%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-/* browsers without color-mix fall back to the flat tint */
-@supports not (color: color-mix(in srgb, red, blue)) {
-  .hero-accent {
-    background: none;
-    -webkit-text-fill-color: var(--bg-tint);
-  }
-}
+/* ---------- why, words, questions ---------- */
+.hm-why { display: grid; grid-template-columns: 1.2fr 1fr; gap: 52px; align-items: center; }
+.hm-why canvas { display: block; width: 100%; height: 480px; }
+.hm-reasons { margin-top: 30px; }
+.hm-reasons h3 { font-size: clamp(1.5rem, 2.7vw, 2.35rem); line-height: 1.08; color: var(--hi); }
+.hm-reasons p { max-width: 46ch; margin-top: 12px; font-size: 1.08rem; color: var(--soft); }
+.hm-faq { display: grid; grid-template-columns: 1fr 1.45fr; gap: 52px; align-items: start; }
+.hm-faq > div:first-child { position: sticky; top: 110px; }
+.hm-said { margin-bottom: 10px; }
+.hm-faq > div:first-child p { margin-top: 12px; color: var(--soft); }
+.hm-faq details { border-top: 1px solid rgb(var(--line) / 0.24); }
+.hm-faq details[open] { border-color: var(--hi-2); }
+.hm-faq summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 15px 0; cursor: pointer; list-style: none; transition: color 0.2s; }
+.hm-faq summary::-webkit-details-marker { display: none; }
+.hm-faq summary:hover, .hm-faq details[open] summary { color: var(--hi); }
+.hm-faq summary h3 { font-size: 1.12rem; line-height: 1.3; }
+.hm-faq summary::after { content: ""; flex: none; width: 15px; height: 15px; background: linear-gradient(currentColor, currentColor) 50% / 100% 2px no-repeat, linear-gradient(currentColor, currentColor) 50% / 2px 100% no-repeat; transition: transform 0.4s var(--ease); }
+.hm-faq details[open] summary::after { transform: rotate(135deg); }
+.hm-faq details p { max-width: 64ch; padding-bottom: 18px; color: var(--soft); }
 
-.hero-sub {
-  font-size: clamp(0.98rem, 1.3vw, 1.1rem);
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.78);
-  max-width: 620px;
-  margin: 0 auto 32px;
-  text-wrap: pretty;
-}
-
-.hero-cta { justify-content: center; }
-
-/* on the violet ground, invert the primary button to solid white */
-.hero .btn--primary {
-  background: #fff;
-  color: var(--violet-700);
-  box-shadow: 0 14px 34px rgba(16, 15, 21, 0.3);
-}
-.hero .btn--primary:hover {
-  background: #fff;
-  color: var(--violet-700);
-  transform: translateY(-2px);
-  box-shadow: 0 20px 44px rgba(16, 15, 21, 0.38);
-}
-
-/* ---------- proof figures: the three claims worth a number ----------
-   No panel, no fill, no border. The figures sit straight on the hero and are
-   separated by hairlines that fade out at both ends, so nothing reads as the
-   edge of a box. What lifts each one off the dark is a soft violet bloom
-   behind the numeral rather than a surface under it. */
-.hero-proof {
-  width: 100%;
-  max-width: 880px;
-}
-.hero-proof ul {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.proof-stat {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 20px 4px;
-  text-align: center;
-  transition: transform 0.35s ease;
-}
-.proof-stat:hover { transform: translateY(-3px); }
-
-/* hairline between columns, faded top and bottom */
-.proof-stat + .proof-stat::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 10%;
-  bottom: 10%;
-  width: 1px;
-  background: linear-gradient(
-    180deg,
-    transparent,
-    rgba(255, 255, 255, 0.2) 50%,
-    transparent
-  );
-}
-
-/* the bloom behind the numeral */
-.proof-stat::after {
-  content: "";
-  position: absolute;
-  top: -10px;
-  left: 50%;
-  width: 160px;
-  height: 92px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    rgba(123, 63, 228, 0.5),
-    rgba(180, 63, 143, 0.16) 58%,
-    transparent 78%
-  );
-  filter: blur(16px);
-  opacity: 0.8;
-  transition: opacity 0.35s ease;
-  pointer-events: none;
-}
-.proof-stat:hover::after { opacity: 1; }
-
-/* everything readable sits above the bloom */
-.proof-value,
-.proof-label,
-.proof-note,
-.proof-flags {
-  position: relative;
-  z-index: 1;
-}
-
-.proof-value {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(2.15rem, 3.7vw, 2.95rem);
-  line-height: 1;
-  background: linear-gradient(
-    100deg,
-    #ffffff 8%,
-    color-mix(in srgb, var(--violet) 26%, #ffffff) 58%,
-    color-mix(in srgb, var(--plum) 26%, #ffffff) 98%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-@supports not (color: color-mix(in srgb, red, blue)) {
-  .proof-value {
-    background: none;
-    -webkit-text-fill-color: #fff;
-  }
-}
-
-.proof-label {
-  color: #fff;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.97rem;
-  /* the node field runs behind this text, so it gets its own contrast */
-  text-shadow: 0 1px 12px rgba(10, 8, 16, 0.75);
-}
-.proof-note {
-  color: rgba(255, 255, 255, 0.56);
-  font-size: 0.79rem;
-  line-height: 1.4;
-  text-shadow: 0 1px 10px rgba(10, 8, 16, 0.7);
-}
-
-/* overlapping flag stack, the way a shared-with avatar row reads */
-.proof-flags {
-  display: flex;
-  justify-content: center;
-  margin-top: 3px;
-}
-.proof-flag {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  overflow: hidden;
-  margin-left: -8px;
-  border: 2px solid rgba(18, 16, 24, 0.95);
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
-  transition: transform 0.28s ease, margin 0.28s ease;
-}
-.proof-flag:first-child { margin-left: 0; }
-.proof-flag svg { display: block; width: 100%; height: 100%; }
-/* fan the stack out on hover so every flag is legible */
-.proof-stat:hover .proof-flag { margin-left: -3px; }
-.proof-stat:hover .proof-flag:first-child { margin-left: 0; }
-
-@media (max-width: 880px) {
-  .hero { min-height: 0; padding-top: 148px; }
-  .proof-stat { padding: 8px 12px 4px; }
-  .proof-stat::after { width: 130px; }
-}
-
-@media (max-width: 440px) {
-  /* a phone column is too narrow for the desktop step — the headline was
-     running to four lines and the sub to eight */
-  .hero-copy h1 { font-size: 2.05rem; line-height: 1.22; }
-  .hero-sub { font-size: 0.94rem; margin-bottom: 26px; }
-  /* one stat per row, with the hairline turned on its side */
-  .hero-proof ul { grid-template-columns: 1fr; }
-  /* figure on the left; label above, flags + note below on the right */
-  .proof-stat {
-    display: grid;
-    grid-template-columns: 84px auto 1fr;
-    align-items: center;
-    gap: 6px 10px;
-    text-align: left;
-    padding: 15px 4px;
-  }
-  .proof-stat + .proof-stat::before {
-    left: 6%;
-    right: 6%;
-    top: 0;
-    bottom: auto;
-    width: auto;
-    height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(255, 255, 255, 0.18) 50%,
-      transparent
-    );
-  }
-  .proof-stat::after {
-    top: 50%;
-    left: 44px;
-    width: 120px;
-    height: 66px;
-    transform: translate(-50%, -50%);
-  }
-  .proof-value { font-size: 1.8rem; grid-column: 1; grid-row: 1 / span 2; }
-  .proof-label { grid-column: 2 / -1; grid-row: 1; }
-  .proof-flags { grid-column: 2; grid-row: 2; justify-content: flex-start; margin: 0; }
-  .proof-flag { width: 22px; height: 22px; }
-  /* keeps the country names on the page rather than hiding them on phones */
-  .proof-note { grid-column: 2 / -1; grid-row: 2; }
-  .proof-flags + .proof-note { grid-column: 3; }
-  .hero-cta { align-self: stretch; }
-}
-
-/* ============================ SERVICES ============================ */
-/* The stage behind this band already carries the colour, and it carries it
-   across the hero boundary rather than restarting at it. The inherited
-   .section--dark::before glow would stack a second, band-local light source on
-   top and put the old seam back. */
-#services::before { background: none; }
-
-/* Nothing band-local back here either: the stage's own lower blooms light this
-   section, and the cards carry their accents. */
-#services::after { content: none; }
-
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-}
-
-.service-card {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  min-height: 330px;
-  padding: 34px 32px 30px;
-  border-radius: 26px;
-  backdrop-filter: blur(26px) saturate(180%);
-  -webkit-backdrop-filter: blur(26px) saturate(180%);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-.service-card:hover { transform: translateY(-6px); }
-
-/* 1px lit edge, brightest at the top-left — the tell of a glass surface.
-   Gradient border via a padding-box / border-box mask. */
-.service-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: 26px;
-  padding: 1px;
-  background: linear-gradient(
-    150deg,
-    rgba(255, 255, 255, 0.95),
-    rgba(255, 255, 255, 0.28) 30%,
-    rgba(255, 255, 255, 0) 56%,
-    rgba(255, 255, 255, 0.12) 84%,
-    rgba(255, 255, 255, 0.45)
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-/* Specular glare — the thing that actually sells glass. A soft diagonal
-   highlight parked off the left edge, swept across the tile on hover. Alpha
-   stays low enough to read as a reflection rather than a veil over the copy. */
-.service-card::after {
-  content: "";
-  position: absolute;
-  top: -60%;
-  left: -75%;
-  width: 55%;
-  height: 220%;
-  z-index: 3;
-  pointer-events: none;
-  opacity: 0;
-  transform: rotate(18deg);
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.26) 50%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-}
-.service-card:hover::after {
-  opacity: 1;
-  transform: translateX(330%) rotate(18deg);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .service-card::after { transition: opacity 0.2s ease; }
-  .service-card:hover::after { transform: rotate(18deg); opacity: 0.35; }
-}
-
-/* two-tone title: solid lead word, receding second line */
-.service-card h3 {
-  font-size: clamp(1.35rem, 2vw, 1.62rem);
-  line-height: 1.16;
-  margin-bottom: 12px;
-}
-.svc-title-top,
-.svc-title-bottom { display: block; }
-.svc-title-bottom { font-weight: 600; }
-
-.service-card p {
-  font-size: 0.97rem;
-  font-weight: 500;
-  line-height: 1.62;
-  max-width: 78%;
-  margin-bottom: 26px;
-}
-
-.service-more {
-  position: relative;
-  z-index: 2;
-  margin-top: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-}
-/* stretches over the whole card so the entire tile is the click target */
-.service-more::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border-radius: 26px;
-}
-.service-more-badge {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  font-size: 0.7rem;
-  transition: transform 0.3s ease;
-}
-.service-more-badge svg { transform: rotate(-45deg); }
-.service-card:hover .service-more-badge { transform: translate(3px, -3px); }
-
-/* One surface for every card: light glass. The only thing that changes from
-   card to card is --accent, cycled in threes from src/pages/Home/index.jsx, so
-   the grid reads as the same trio repeating rather than six competing fills. */
-.service-card {
-  background:
-    /* top-left glare, the strongest single cue that this is a lit surface */
-    linear-gradient(150deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0) 46%),
-    /* The tile sits on the dark stage, so its own alpha is what decides how
-       white it reads. The old 0.72 end stop let a lot of the charcoal through
-       and the bottom half went grey-lavender; at 0.93 it stays paper-white and
-       the blur still has something to do. */
-    linear-gradient(150deg, rgba(255, 255, 255, 0.97), rgba(250, 248, 253, 0.93));
-  color: var(--ink);
-  box-shadow:
-    0 22px 48px rgba(0, 0, 0, 0.4),
-    0 0 0 1px rgba(255, 255, 255, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    /* the accent bounces up off the bottom edge instead of tinting the fill */
-    inset 0 -26px 46px color-mix(in srgb, var(--accent) 10%, transparent);
-}
-.service-card h3 { color: var(--ink); }
-.service-card .svc-title-bottom { color: var(--accent-ink); }
-.service-card p { color: var(--ink-2); }
-.service-card .service-art { color: var(--accent); opacity: 0.6; }
-.service-card .service-more { color: var(--ink); }
-
-/* the badge is the one solid chip of colour on the card, and it is what
-   anchors the whole tile to its hue */
-.service-more-badge {
-  background: var(--accent);
-  color: #fff;
-}
-
-/* Browsers without color-mix lose the accent bounce, not the layout. */
-@supports not (color: color-mix(in srgb, red, blue)) {
-  .service-card {
-    box-shadow:
-      0 22px 48px rgba(0, 0, 0, 0.4),
-      0 0 0 1px rgba(255, 255, 255, 0.28),
-      inset 0 1px 0 rgba(255, 255, 255, 1);
-  }
-}
-
-.services-foot {
-  text-align: center;
-  margin-top: 44px;
-}
-
-/* ============================ PROCESS ============================
-   Not four cards — one track. A rail runs through the marker centres and the
-   four steps hang off it, so the sequence is legible in a single glance
-   instead of having to be read box by box. The markers echo the hero's
-   glowing nodes: a lit ring and a soft halo, walking violet -> plum. */
-.process-track {
-  position: relative;
-  padding-top: 4px;
-}
-
-/* The rail is scaled in from its top-left corner on scroll. Both axes are
-   animated so the same declaration draws left-to-right on the horizontal
-   layout and top-to-bottom on the stacked one — on each, the other axis is
-   2px and its growth is invisible. */
-.process-rail {
-  position: absolute;
-  /* stops at the centre of the first and last marker (each column is 1/4
-     wide, so its centre is 1/8 in from that end) */
-  left: 12.5%;
-  right: 12.5%;
-  top: 29px;
-  height: 2px;
-  border-radius: 2px;
-  transform-origin: 0 0;
-  background: linear-gradient(
-    90deg,
-    rgba(123, 63, 228, 0.55),
-    rgba(180, 63, 143, 0.55)
-  );
-}
-
-.process-steps {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 28px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.process-item {
-  text-align: center;
-}
-
-.process-node {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 58px;
-  height: 58px;
-  margin: 0 auto 18px;
-  border-radius: 50%;
-  background: #fff;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.02rem;
-  color: var(--step);
-  /* ring, then the halo that lifts the marker off the rail, then the drop */
-  box-shadow:
-    0 0 0 1.5px var(--step-ring),
-    0 0 0 9px var(--step-halo),
-    0 12px 26px rgba(90, 35, 189, 0.16);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.process-item:hover .process-node {
-  transform: translateY(-3px);
-  box-shadow:
-    0 0 0 1.5px var(--step-ring),
-    0 0 0 13px var(--step-halo),
-    0 16px 32px rgba(90, 35, 189, 0.24);
-}
-
-.process-item h3 {
-  font-size: 1.12rem;
-  margin-bottom: 7px;
-}
-.process-item p {
-  color: var(--muted);
-  font-size: 0.93rem;
-  line-height: 1.6;
-  max-width: 25ch;
-  margin: 0 auto;
-}
-
-/* Stacked: the rail turns on its side and runs down the left, markers on it. */
-@media (max-width: 760px) {
-  .process-rail {
-    left: 28px;
-    right: auto;
-    top: 29px;
-    bottom: 32px;
-    width: 2px;
-    height: auto;
-    background: linear-gradient(
-      180deg,
-      rgba(123, 63, 228, 0.55),
-      rgba(180, 63, 143, 0.55)
-    );
-  }
-  .process-steps {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-  .process-item {
-    display: grid;
-    grid-template-columns: 58px 1fr;
-    column-gap: 20px;
-    text-align: left;
-    padding-bottom: 30px;
-  }
-  .process-item:last-child { padding-bottom: 0; }
-  .process-node {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-    align-self: start;
-    margin: 0;
-  }
-  .process-item h3 { grid-column: 2; grid-row: 1; }
-  .process-item p { grid-column: 2; grid-row: 2; max-width: none; margin: 0; }
-}
-
-/* The featured work is now <WorkShowcase>, which carries its own styles.
-   The card grid it replaced lived here. */
-
-/* ============================ WHY ============================ */
-/* five differentiators: 3 + 2, centred, without a ragged last row */
-/* The differentiators are now <WhyDeck>, which carries its own styles. */
-
-/* ============================ STATS ============================ */
-.stats-box {
-  position: relative;
-  overflow: hidden;
-  margin-bottom: clamp(40px, 6vw, 60px);
-  padding: clamp(36px, 5vw, 56px) clamp(24px, 4vw, 44px);
-  border-radius: var(--radius-lg);
-  background: var(--bg-dark);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 24px 60px rgba(16, 15, 21, 0.2);
-}
-.stats-box::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(46% 60% at 12% -10%, rgba(123, 63, 228, 0.32), transparent 60%),
-    radial-gradient(44% 56% at 92% 110%, rgba(180, 63, 143, 0.26), transparent 62%);
-  pointer-events: none;
-}
-/* Faint dot field over the panel, masked into a few soft patches rather than
-   laid on evenly — it reads as texture catching the light here and there,
-   and echoes the node grid behind the hero. */
-.stats-box::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
-  background-size: 22px 22px;
-  opacity: 0.6;
-  mask-image:
-    radial-gradient(42% 130% at 10% 18%, #000 0%, transparent 70%),
-    radial-gradient(34% 120% at 80% 88%, #000 0%, transparent 72%),
-    radial-gradient(26% 100% at 54% 4%, #000 0%, transparent 76%);
-  -webkit-mask-image:
-    radial-gradient(42% 130% at 10% 18%, #000 0%, transparent 70%),
-    radial-gradient(34% 120% at 80% 88%, #000 0%, transparent 72%),
-    radial-gradient(26% 100% at 54% 4%, #000 0%, transparent 76%);
-}
-
-.stats-grid {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-  text-align: center;
-}
-.stat { display: flex; flex-direction: column; gap: 6px; }
-.stat-value {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(2.2rem, 4vw, 3rem);
-  /* white rather than the brand gradient: against the charcoal panel the
-     gradient sat too close to the background in value and the figures went
-     soft */
-  color: #fff;
-}
-.stat-label { color: #b3a9d0; font-size: 0.95rem; }
-.stat-note {
-  color: #8a82a8;
-  font-size: 0.78rem;
-  letter-spacing: 0.02em;
-}
-
-/* Phones: a tight 2x2 of cells split by hairlines, instead of four loose
-   columns whose labels and note each broke onto extra lines. */
-@media (max-width: 560px) {
-  .stats-box { padding: 6px; }
-  .stats-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0;
-  }
-  .stat {
-    gap: 4px;
-    padding: 22px 8px;
-    justify-content: center;
-  }
-  .stat:nth-child(odd) { border-right: 1px solid rgba(255, 255, 255, 0.09); }
-  .stat:nth-child(n + 3) { border-top: 1px solid rgba(255, 255, 255, 0.09); }
-  .stat-value { font-size: 2rem; line-height: 1.1; }
-  .stat-label { font-size: 0.84rem; line-height: 1.3; }
-  .stat-note { font-size: 0.68rem; letter-spacing: 0; white-space: nowrap; }
-}
-
-/* ============================ TESTIMONIALS ============================ */
-.testimonial-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 26px;
-}
-.testimonial-card {
-  padding: 36px 34px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-}
-.quote-mark { color: var(--violet); opacity: 0.25; font-size: 2rem; margin-bottom: 14px; }
-.testimonial-text { color: var(--ink-2); font-size: 1rem; line-height: 1.75; }
-.testimonial-person {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: auto;
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
-}
-.testimonial-person img {
-  width: 52px; height: 52px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid var(--bg-tint);
-}
-.testimonial-person strong { display: block; font-family: var(--font-display); color: var(--ink); }
-.testimonial-person span { color: var(--muted); font-size: 0.88rem; }
-
-/* ============================ FINAL CTA ============================ */
-.final-cta { padding: clamp(48px, 8vw, 90px) 0; }
-/* .final-cta-box was orphaned styling — the markup renders .cta-box. */
-
-/* ============================ RESPONSIVE ============================ */
-@media (max-width: 980px) {
-  .services-grid { grid-template-columns: repeat(2, 1fr); }
-  .stats-grid { grid-template-columns: repeat(2, 1fr); }
-  .testimonial-grid { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 600px) {
-  .services-grid { grid-template-columns: 1fr; gap: 14px; }
-  /* One card per row: the desktop min-height, the split title and the 78%
-     text column made each tile close to a full screen tall. */
-  .service-card {
-    min-height: 0;
-    padding: 24px 22px 20px;
-    border-radius: 22px;
-  }
-  .service-card::before,
-  .service-more::after { border-radius: 22px; }
-  .service-card h3 { font-size: 1.3rem; margin-bottom: 8px; }
-  .svc-title-top,
-  .svc-title-bottom { display: inline; }
-  .svc-title-top::after { content: " "; }
-  .service-card p {
-    max-width: none;
-    font-size: 0.93rem;
-    line-height: 1.55;
-    margin-bottom: 16px;
-  }
-  .service-card .service-art { width: 140px; opacity: 0.4; }
-  .service-more-badge { width: 30px; height: 30px; }
+@media (max-width: 900px) {
+  .hm-layers, .hm-work, .hm-why, .hm-faq { grid-template-columns: minmax(0, 1fr); }
+  .hm-hero { grid-template-columns: minmax(0, 1fr); gap: 0; padding-bottom: 10px; }
+  /* the preview comes straight after the box you type in */
+  .hm-pitch { display: contents; }
+  .hm-live { order: 1; margin-top: 26px; }
+  .hm-hero .sv-facts { order: 2; justify-content: space-between; gap: 12px 16px; }
+  .hm-live > div { margin-right: 3%; }
+  .hm-live > p { text-align: left; }
+  .hm-head { margin-bottom: 16px; }
+  .hm-head p { margin-top: 10px; }
+  .hm-layers { gap: 0; }
+  .hm-stack { height: clamp(170px, 29vh, 300px); }
+  .hm-stack > div { width: min(230px, 62%); transform: translateY(46px) rotateX(58deg) rotateZ(-34deg); --z: 24px; }
+  .hm-layer { transform: translateZ(calc(var(--k) * 14px)); }
+  .hm-layer[data-state="past"] { transform: translateZ(calc(var(--k) * 14px + 40px)); }
+  .hm-layer[data-state="on"] { transform: translate3d(3%, 5%, calc(var(--k) * 14px + 16px)); }
+  .hm-layer pre { font-size: 0.42rem; padding: 10px 14px; }
+  .hm-find { padding: 16px; font-size: 0.55rem; }
+  .hm-find b { font-size: 0.72rem; }
+  .hm-base { font-size: 0.9rem; }
+  .hm-drum { --r: 74px; grid-template-rows: 172px auto; padding-left: 20px; }
+  .hm-drum::before { top: 8px; height: 156px; }
+  .hm-drum h3 { font-size: 1.6rem; }
+  .hm-drum p { margin: 4px 0 10px; font-size: 0.98rem; line-height: 1.45; }
+  /* one step at a time, full width */
+  .hm-unwind svg { width: 150%; }
+  .hm-unwind { overflow-x: clip; }
+  .hm-unwind[data-done="true"] svg { transform: translateX(-32%); }
+  .hm-unwind svg { transition: transform 1.2s cubic-bezier(0.45, 0, 0.2, 1); }
+  .hm-unwind ol { display: grid; }
+  .hm-unwind li { grid-area: 1 / 1; height: 218px; padding: 34px 0 0 18px; opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0.35s; }
+  .hm-unwind li[data-on="true"] { opacity: 1; visibility: visible; }
+  .hm-unwind li[data-on="true"]::before { height: 270px; top: -50px; }
+  .sv .hm-unwind li[data-on="true"] h3 { font-size: clamp(2.1rem, 10.4vw, 3.4rem); }
+  .hm-unwind p { top: 88px; left: 18px; width: calc(100% - 18px); font-size: 1.14rem; }
+  .hm-unwind .sv-ticks { display: flex; }
+  .hm-work { gap: 18px; }
+  .hm-work .hm-deck { order: -1; }
+  .hm-plate dl { margin: 12px 0; }
+  .hm-plate dl div { padding-block: 8px; }
+  .hm-plate p { margin-bottom: 14px; font-size: 0.96rem; line-height: 1.45; }
+  .hm-why, .hm-faq { gap: 18px; }
+  .hm-why { gap: 6px; }
+  .hm-why canvas { height: clamp(200px, 38vh, 340px); }
+  .hm-reasons { margin-top: 16px; }
+  .hm-reasons p { margin-top: 8px; font-size: 1rem; }
+  .hm-faq > div:first-child { position: static; }
 }

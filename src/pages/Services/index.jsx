@@ -1,79 +1,162 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import PageHero from "../../components/PageHero";
-import Reveal from "../../components/Reveal";
-import ProcessSteps from "../../components/ProcessSteps";
-import ServiceShowcase from "../../components/ServiceShowcase";
-import CtaRadar from "../../components/CtaRadar";
 import SEO from "../../components/SEO";
 import "./services.css";
-import { FaArrowRight } from "react-icons/fa";
 import { SERVICES, PROCESS } from "../../data/site";
-import { servicesSchema, breadcrumbSchema } from "../../seo/schema";
+import { organizationSchema, servicesSchema, breadcrumbSchema } from "../../seo/schema";
+import { FloatingSites, Strips, ProjectRing } from "./Showcase";
+import IdeaBuild from "./IdeaBuild";
+import RoleBoard from "./RoleBoard";
+import PhoneFan from "./PhoneFan";
+import DesignInspector from "./DesignInspector";
+import FlowCanvas from "./FlowCanvas";
+import SearchLens from "./SearchLens";
+import SignalMonitor from "./SignalMonitor";
+import DomainRecords from "./DomainRecords";
+import ProcessMorph from "./ProcessMorph";
+import Voices from "../../components/Voices";
+import EndHorizon from "../../components/EndHorizon";
+import ScrollSteps from "../../components/ScrollSteps";
 
-const Services = () => {
-  return (
-    <>
-      <SEO
-        title="Web Design, Development & SEO Services in Kerala | Pixlverse"
-        description="Website design, web development, SEO, redesigns, hosting and ongoing support from a Kerala studio. Fast, secure sites built to bring in customers."
-        path="/services"
-        jsonLd={[
-          servicesSchema,
-          breadcrumbSchema([
-            { name: "Home", path: "/" },
-            { name: "Services", path: "/services" },
-          ]),
-        ]}
-      />
+const FACTS = [
+  ["25+", "websites launched"],
+  ["5", "countries served"],
+  ["2023", "building since"],
+  ["24 hours", "to a clear quote"],
+];
 
-      <main>
-        <PageHero
-          title="Web Design, Development & SEO Services in Kerala"
-          subtitle="Six services, one accountable team. From your first idea to long-term growth, we build websites that get found, load fast and turn visitors into customers."
-        />
+const Intro = ({ s }) => (
+  <div className="sv-intro">
+    <h2>{s.heading}</h2>
+    <p>{s.blurb}</p>
+    <p className="sv-best"><b>Best for:</b> {s.bestFor}</p>
+  </div>
+);
+const Points = ({ s }) => (
+  <ul className="sv-points">{s.points.map((p) => <li key={p}>{p}</li>)}</ul>
+);
 
-        {/* Services list */}
-        <section className="section section--flush-top">
-          <div className="container">
-            <ServiceShowcase services={SERVICES} />
-          </div>
-        </section>
+/* What each point in SERVICES["website-revamps"] gets you, in order */
+const REVAMP_GAINS = [
+  "Find what's slow, outdated or worth keeping",
+  "A modern look that works on every phone",
+  "Easier to find, easier to understand",
+  "A site that matches who you are today",
+];
 
-        {/* Process */}
-        <section className="section section--dark">
-          <div className="container">
-            <Reveal className="section-head">
-              <h2>From First Idea to Successful Launch</h2>
-              <p>
-                A clear, collaborative process that keeps you in the loop at
-                every step.
-              </p>
-            </Reveal>
-            <ProcessSteps steps={PROCESS} />
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="section">
-          <div className="container">
-            <Reveal className="cta-box" direction="up">
-              <CtaRadar />
-              <h2>Ready to Start Your Project?</h2>
-              <p>
-                Tell us what you have in mind. We'll send a transparent quote
-                within 24 hours.
-              </p>
-              <Link to="/contact" className="btn btn--primary">
-                Get a free quote <FaArrowRight />
-              </Link>
-            </Reveal>
-          </div>
-        </section>
-      </main>
-
-    </>
-  );
+/* Each service has its own piece. Keyed by slug, so reordering site.js can't
+   pair a service with someone else's. */
+const PIECES = {
+  "idea-to-product": (s) => (
+    <ScrollSteps count={s.points.length}>
+      {(at, go) => (
+        <div className="container sv-design sv-design--right"><Intro s={s} /><IdeaBuild points={s.points} at={at} go={go} /></div>
+      )}
+    </ScrollSteps>
+  ),
+  "web-apps": (s) => (
+    <div className="container sv-dev sv-dev--left"><RoleBoard /><div><Intro s={s} /><Points s={s} /></div></div>
+  ),
+  "mobile-apps": (s) => (
+    <div className="container sv-dev"><div><Intro s={s} /><Points s={s} /></div><PhoneFan /></div>
+  ),
+  "website-design": (s) => (
+    <ScrollSteps count={s.points.length}>
+      {(at, go) => (
+        <div className="container sv-design"><Intro s={s} /><DesignInspector points={s.points} at={at} go={go} /></div>
+      )}
+    </ScrollSteps>
+  ),
+  "web-development": (s) => (
+    <div className="container sv-dev"><div><Intro s={s} /><Points s={s} /></div><FlowCanvas /></div>
+  ),
+  "seo-optimization": (s) => (
+    <div className="sv-seo"><div className="container"><Intro s={s} /></div><SearchLens /><div className="container"><Points s={s} /></div></div>
+  ),
+  "maintenance-support": (s) => (
+    <div className="container sv-wide"><Intro s={s} /><SignalMonitor points={s.points} /></div>
+  ),
+  "website-revamps": (s) => (
+    <div className="container sv-host">
+      <Intro s={s} />
+      <ul className="sv-rows">
+        {s.points.map((p, i) => <li key={p}><span>{p}</span><span>{REVAMP_GAINS[i]}</span></li>)}
+      </ul>
+    </div>
+  ),
+  "domain-hosting": (s) => (
+    <div className="container sv-host"><Intro s={s} /><DomainRecords points={s.points} /></div>
+  ),
 };
+
+const Services = () => (
+  <>
+    <SEO
+      title="Web, App & Product Development Services | Pixlverse"
+      description="Idea to product, websites, web apps, mobile apps, SEO, hosting and support from one team. For founders, businesses and agencies worldwide."
+      path="/services"
+      jsonLd={[
+        organizationSchema,
+        servicesSchema,
+        breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+        ]),
+      ]}
+    />
+
+    <main className="sv">
+      <section className="container sv-hero">
+        <div>
+          <h1>Web, App &amp; Product Development Services</h1>
+          <p>
+            Nine services, one accountable team. Whether you need a website, an
+            app or a whole new product, we take it from first idea to launch and
+            look after it from there.
+          </p>
+          <Link to="/contact" className="sv-btn">Get a free quote</Link>
+          <dl className="sv-facts">
+            {FACTS.map(([value, label]) => (
+              <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+            ))}
+          </dl>
+        </div>
+        <FloatingSites />
+      </section>
+
+      <Strips />
+
+      {SERVICES.map((s) => (
+        <section key={s.slug} id={s.slug} className="sv-section">
+          {PIECES[s.slug]
+            ? PIECES[s.slug](s)
+            : <div className="container"><Intro s={s} /><Points s={s} /></div>}
+        </section>
+      ))}
+
+      <section className="sv-section sv-process">
+        <ScrollSteps count={PROCESS.length}>
+          {(at, go) => (
+            <div className="container">
+              <h2>How Every Product Gets Built</h2>
+              <ProcessMorph steps={PROCESS} at={at} go={go} />
+            </div>
+          )}
+        </ScrollSteps>
+      </section>
+
+      <section className="sv-work">
+        <div className="container"><h2>Built, launched and live</h2></div>
+        <ProjectRing />
+        <Voices />
+      </section>
+
+      <EndHorizon
+        title="Ready to Start Your Project?"
+        text="A website, an app or just an idea: tell us what you have in mind. We'll send a transparent quote within 24 hours."
+      />
+    </main>
+  </>
+);
 
 export default Services;

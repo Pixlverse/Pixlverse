@@ -18,7 +18,8 @@ export default function SEO({
   type = "website",
 }) {
   const canonical = `${SITE.url}${path === "/" ? "" : path}`;
-  const ogImage = image || SITE.defaultOgImage;
+  // each page has its own 1200 x 630 card, named after its path
+  const ogImage = image || `${SITE.url}/images/og/${path === "/" ? "home" : path.slice(1)}.jpg`;
   const fullTitle = title || `${SITE.name} — ${SITE.tagline}`;
   const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
@@ -36,13 +37,17 @@ export default function SEO({
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonical} />
       <meta property="og:image" content={ogImage} />
-      <meta property="og:locale" content="en_IN" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={fullTitle} />
+      <meta property="og:locale" content="en_GB" />
 
       {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={ogImage} />
+      <meta name="twitter:image:alt" content={fullTitle} />
 
       {schemas.map((schema, i) => (
         <script

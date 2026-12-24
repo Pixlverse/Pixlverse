@@ -153,6 +153,19 @@ function serve(template) {
       // React has to have painted something before the DOM is worth keeping
       await page.waitForSelector("#root > *", { timeout: 15000 });
 
+      /* Text nodes that sit side by side (`© {year} {name}`) would be saved as
+         one run of text. React then can't match them, reports error #418 and
+         rebuilds the whole page in the browser. An empty comment between them
+         keeps them apart, which is what React's own server renderer does. */
+      await page.evaluate(() => {
+        const walk = document.createTreeWalker(document.getElementById("root"), NodeFilter.SHOW_TEXT);
+        const pairs = [];
+        while (walk.nextNode()) {
+          if (walk.currentNode.nextSibling?.nodeType === Node.TEXT_NODE) pairs.push(walk.currentNode);
+        }
+        pairs.forEach((n) => n.after(document.createComment(" ")));
+      });
+
       let html = await page.content();
       // the crawler should not run the prerenderer's own marker
       html = html.replace(/PixlversePrerender/g, "");
