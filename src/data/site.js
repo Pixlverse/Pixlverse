@@ -409,6 +409,7 @@ export const TESTIMONIALS = [
     name: "Ananthu Vasudev",
     role: "Founder, Evolvers",
     img: "/images/ananthu.webp",
+    headline: "The best team I have worked with", // words from the message
     message:
       "I have been working with the team at Pixlverse since 2023, right from their early stages. Having collaborated with several developers over the past 13 years, I can confidently say this is the best team I have worked with. They value their words and our time, and communicate clearly without over-committing. Completely dependable, trustworthy and a true pleasure to work with.",
   },
@@ -416,6 +417,7 @@ export const TESTIMONIALS = [
     name: "Shibi Anand",
     role: "Founder, N'Able",
     img: "/images/shibi.webp",
+    headline: "A team that listens, understands what you need and actually delivers",
     message:
       "The Pixlverse team built my website and made the whole process easy. They were approachable, patient and open to feedback. What I really valued was their balance of professionalism and flexibility. If you're looking for a team that listens, understands what you need and actually delivers, I'd recommend them without hesitation.",
   },

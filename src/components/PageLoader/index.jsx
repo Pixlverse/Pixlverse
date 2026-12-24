@@ -1,41 +1,28 @@
-import React, { useEffect } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import React, { useEffect, useRef } from "react";
+import { AnimatePresence, motion, useReducedMotion, usePresence } from "framer-motion";
+import { buildPage } from "./build";
 import "./pageloader.css";
 
 const EASE = [0.2, 0.8, 0.2, 1];
 
-/* A door slides off to its own side. `side` is -1 for left, 1 for right. */
-const door = {
-  start: { x: 0 },
-  shown: { x: 0 },
-  gone: (side) => ({ x: `${side * 101}%`, transition: { duration: 0.75, delay: 0.24, ease: [0.7, 0, 0.2, 1] } }),
-};
-/* Its half of the name waits behind the beam, then slides out. */
+/* Each half of the name waits behind the beam, then slides out. */
 const word = {
   start: (side) => ({ x: `${side * -66}%` }),
   shown: { x: 0, transition: { duration: 0.55, delay: 0.2, ease: EASE } },
-  gone: { x: 0 },
 };
-/* The "l": draws itself, then stretches past the top and bottom of the screen. */
+/* The "l" draws itself. */
 const beam = {
   start: { scaleY: 0 },
   shown: { scaleY: 1, transition: { duration: 0.32, ease: EASE } },
-  gone: { scaleY: 34, transition: { duration: 0.34, ease: [0.7, 0, 0.9, 0.4] } },
 };
-const fade = { start: { opacity: 1 }, shown: { opacity: 1 }, gone: { opacity: 0, transition: { duration: 0.3 } } };
 
-/**
- * The curtain on first load: our name opens out from its tallest letter, and
- * the page opens along that same line. The page renders underneath meanwhile,
- * so it is already in place when the doors part.
- */
-export default function PageLoader({ show }) {
-  const still = useReducedMotion();
+function Curtain({ still }) {
+  const ref = useRef(null);
+  const [here, leave] = usePresence();
 
   // a scrollbar behind the curtain is both pointless and a way to lose your
   // place, so the page is pinned while it is up
   useEffect(() => {
-    if (!show) return;
     // our curtain is up, so the stand-in from index.html can go
     document.documentElement.classList.remove("boot");
     const { overflow } = document.body.style;
@@ -43,26 +30,44 @@ export default function PageLoader({ show }) {
     return () => {
       document.body.style.overflow = overflow;
     };
-  }, [show]);
+  }, []);
+
+  useEffect(() => {
+    if (here) return;
+    if (still) {
+      ref.current.style.opacity = 0;
+      const t = setTimeout(leave, 300);
+      return () => clearTimeout(t);
+    }
+    return buildPage(ref.current, leave);
+  }, [here, leave, still]);
 
   return (
-    <AnimatePresence>
-      {show && (
-        <motion.div
-          className="page-loader" role="status" aria-label="Loading Pixlverse"
-          variants={still ? fade : {}} initial={still ? "shown" : "start"} animate="shown" exit="gone"
-        >
-          {[-1, 1].map((side) => (
-            <motion.div key={side} className="page-loader-door" custom={side} variants={still ? {} : door}>
-              <motion.img
-                src="/images/pixlverse-wordmark-white.png" alt="" width="475" height="120"
-                custom={side} variants={still ? {} : word}
-              />
-              <motion.i variants={still ? {} : beam} />
-            </motion.div>
-          ))}
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <motion.div
+      ref={ref} className="page-loader" role="status" aria-label="Loading Pixlverse"
+      initial={still ? "shown" : "start"} animate="shown"
+    >
+      {[-1, 1].map((side) => (
+        <div key={side} className="page-loader-half">
+          <motion.img
+            src="/images/pixlverse-wordmark-white.png" alt="" width="475" height="120"
+            custom={side} variants={word}
+          />
+          <motion.i variants={beam} />
+        </div>
+      ))}
+      <canvas />
+      <canvas className="page-loader-glow" />
+    </motion.div>
   );
+}
+
+/**
+ * The curtain on first load: our name opens out from its tallest letter, then
+ * pixels build the page from the ground up. The page renders underneath
+ * meanwhile, so every piece is already in place when its pixel lands.
+ */
+export default function PageLoader({ show }) {
+  const still = useReducedMotion();
+  return <AnimatePresence>{show && <Curtain still={still} />}</AnimatePresence>;
 }

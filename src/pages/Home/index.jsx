@@ -7,11 +7,12 @@ import Partners from "../../components/Partners";
 import Voices from "../../components/Voices";
 import EndHorizon from "../../components/EndHorizon";
 import Silk from "./Silk";
-import LiveHero from "./LiveHero";
+import IdeaLens from "./IdeaLens";
 import LayerStack from "./LayerStack";
 import Unwind from "./Unwind";
 import WorkDeck from "./WorkDeck";
 import ReasonForm from "./ReasonForm";
+import Answers from "./Answers";
 import "./home.css";
 import { SERVICES, PROJECTS, PROCESS, FAQS, WHY_POINTS } from "../../data/site";
 import { organizationSchema, websiteSchema, faqSchema } from "../../seo/schema";
@@ -29,7 +30,7 @@ const Home = () => (
 
     <main className="sv hm-page">
       <Silk />
-      <LiveHero />
+      <IdeaLens />
 
       <section className="sv-section" id="services">
         <ScrollSteps count={SERVICES.length} step="30vh">
@@ -95,24 +96,14 @@ const Home = () => (
       </section>
 
       <section className="sv-section">
-        <div className="container"><h2 className="hm-said">What Our Clients Say</h2></div>
         <Voices />
       </section>
 
       <section className="sv-section" id="faq">
         <div className="container hm-faq">
-          <div>
-            <h2>Your Questions, Answered</h2>
-            <p>Something else on your mind? <Link to="/contact" className="sv-link">Ask us directly</Link></p>
-          </div>
-          <div>
-            {FAQS.map((f, i) => (
-              <details key={f.q} open={i === 0}>
-                <summary><h3>{f.q}</h3></summary>
-                <p>{f.a}</p>
-              </details>
-            ))}
-          </div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Something else on your mind? <Link to="/contact" className="sv-link">Ask us directly</Link></p>
+          <Answers items={FAQS} />
         </div>
       </section>
 
