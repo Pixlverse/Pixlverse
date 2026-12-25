@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import ProjectFacts from "../../components/ProjectFacts";
 import Ticks from "../../components/Ticks";
 import { PROJECTS, projectId } from "../../data/site";
 import { IS_PRERENDER } from "../../utils/prerender";
@@ -74,11 +75,7 @@ export default function Gallery() {
               <li key={p.name} data-on={i === at}>
                 <div>
                   <h2>{p.name}</h2>
-                  <dl>
-                    <div><dt>Business</dt><dd>{p.category}</dd></div>
-                    {p.location && <div><dt>Country</dt><dd>{p.location}</dd></div>}
-                    {p.partner && <div><dt>Built with</dt><dd>{p.partner}</dd></div>}
-                  </dl>
+                  <ProjectFacts project={p} on={i === at} />
                 </div>
                 <div>
                   <p>{p.blurb}</p>

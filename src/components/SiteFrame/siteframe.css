@@ -27,7 +27,7 @@
 }
 /* just enough colour to read as traffic lights without imitating one OS */
 .site-frame-dots i:nth-child(1) { background: #f0685f; }
-.site-frame-dots i:nth-child(2) { background: #f4bf4f; }
+.site-frame-dots i:nth-child(2) { background: #f5751e; }
 .site-frame-dots i:nth-child(3) { background: #5fc466; }
 
 .site-frame-url {

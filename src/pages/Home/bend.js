@@ -38,7 +38,7 @@ export const forget = () => cache.clear();
 const arc = (x, span) => ({ drop: ARC * span * ((2 * x) / span) ** 2 - (ARC * span) / 3, tilt: Math.atan((8 * ARC * x) / span) });
 
 /** words: [{ x, y, made, note, glow }] in wall px. The view is centred on (fx, fy). */
-export function drawThrough(ctx, { r, scale, fx, fy, power, size, words, ink }) {
+export function drawThrough(ctx, { r, scale, fx, fy, power, size, words, ink, mark }) {
   /* `flat` is how far a line has straightened: { by: 0..1, k: its even size, x, y: where its middle sits, span } */
   const put = (sx, sy, dx, flat) => {
     const p = through(sx, sy, r, power);
@@ -85,7 +85,7 @@ export function drawThrough(ctx, { r, scale, fx, fy, power, size, words, ink }) 
         ctx.lineTo(p.x + (flat.x + px * flat.k - p.x) * flat.by, p.y + (flat.y + py * flat.k + arc(px * flat.k, flat.span).drop - p.y) * flat.by);
       });
       ctx.globalAlpha = 1;
-      ctx.fillStyle = "#fff";
+      ctx.fillStyle = mark;
       ctx.fill();
     }
     ctx.fillStyle = ink;

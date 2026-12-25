@@ -102,7 +102,7 @@ const Home = () => (
       <section className="sv-section" id="faq">
         <div className="container hm-faq">
           <h2>Frequently Asked Questions</h2>
-          <p>Something else on your mind? <Link to="/contact" className="sv-link">Ask us directly</Link></p>
+          <p>Tap a question and we'll answer it.</p>
           <Answers items={FAQS} />
         </div>
       </section>

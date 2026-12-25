@@ -16,11 +16,11 @@
   font-size: 0.85rem;
   background: var(--grad);
   box-shadow:
-    0 12px 30px rgba(90, 35, 189, 0.38),
-    0 0 0 1px rgba(90, 35, 189, 0.22);
+    0 12px 30px rgba(11, 11, 10, 0.38),
+    0 0 0 1px rgba(11, 11, 10, 0.22);
 }
 .back-to-top > svg:last-of-type { position: relative; z-index: 1; }
-.back-to-top:focus-visible { outline: none; box-shadow: var(--ring), 0 12px 30px rgba(90, 35, 189, 0.38); }
+.back-to-top:focus-visible { outline: none; box-shadow: var(--ring), 0 12px 30px rgba(11, 11, 10, 0.38); }
 
 /* Progress ring, drawn from 12 o'clock. It sits on top of the button's own
    gradient rather than around the outside, so the white arc always has the

@@ -8,7 +8,7 @@
     <link rel="shortcut icon" href="%PUBLIC_URL%/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/images/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="Pixlverse" />
-    <meta name="theme-color" content="#0b1c33" />
+    <meta name="theme-color" content="#111110" />
 
     <!-- No title/description/canonical/og here on purpose.
          <SEO> emits those per route and scripts/prerender.js bakes them into
@@ -27,7 +27,7 @@
 
     <!-- The saved HTML would show for a moment before the opening curtain drops.
          This holds the screen dark until PageLoader takes over, 4s at most. -->
-    <style>html.boot body::after { content: ""; position: fixed; inset: 0; z-index: 2999; background: #081629; }</style>
+    <style>html.boot body::after { content: ""; position: fixed; inset: 0; z-index: 2999; background: #111110; }</style>
     <script>
       if (!/Pixlverse.rerender/.test(navigator.userAgent)) {
         document.documentElement.classList.add("boot");
@@ -35,7 +35,7 @@
       }
     </script>
   </head>
-  <body class="sapphire">
+  <body class="charcoal">
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
   </body>

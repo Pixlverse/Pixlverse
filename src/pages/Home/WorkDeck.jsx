@@ -1,4 +1,5 @@
 import React from "react";
+import ProjectFacts from "../../components/ProjectFacts";
 import Ticks from "../../components/Ticks";
 
 /** Featured sites one behind another; scrolling sends the front one past you. */
@@ -10,11 +11,7 @@ export default function WorkDeck({ projects, at, go }) {
           {projects.map((p, i) => (
             <li key={p.name} data-on={i === at}>
               <h3>{p.name}</h3>
-              <dl>
-                <div><dt>Business</dt><dd>{p.category}</dd></div>
-                {p.location && <div><dt>Country</dt><dd>{p.location}</dd></div>}
-                {p.partner && <div><dt>Built with</dt><dd>{p.partner}</dd></div>}
-              </dl>
+              <ProjectFacts project={p} on={i === at} />
               <p>{p.blurb}</p>
               <a
                 href={p.url} className="sv-btn" target="_blank" rel="noopener noreferrer"

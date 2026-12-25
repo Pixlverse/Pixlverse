@@ -65,10 +65,19 @@ export default function StickyPill({ current }) {
     const box = () => {
       const link = menu.querySelector(".nav-link.active");
       return link && {
+        link,
         x: link.offsetLeft + link.offsetWidth / 2, y: link.offsetTop + link.offsetHeight / 2,
         w: link.offsetWidth, h: link.offsetHeight,
       };
     };
+    /* a word is dark only while the highlight is behind it: the old one until the mass
+       leaves, the new one once it lands, and any between them as it passes */
+    const ink = (p) => menu.querySelectorAll(".nav-link").forEach((link) => {
+      const x = link.offsetLeft + link.offsetWidth / 2;
+      const between = from && to && (x - from.x) * (x - to.x) < 0;
+      const covered = link === to?.link ? p > 0.42 : link === from?.link ? p < 0.52 : between && p > 0.4 && p < 0.6;
+      link.toggleAttribute("data-ink", Boolean(covered));
+    });
     const from = at.current;
     let to = box();
     let frame = 0;
@@ -78,6 +87,7 @@ export default function StickyPill({ current }) {
       if (!to) return body.setAttribute("d", "");
       pull(to, to, 1, body, strands);
       at.current = to;
+      ink(1);
     };
 
     const still = window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 900px)").matches;
@@ -90,6 +100,7 @@ export default function StickyPill({ current }) {
         // left half-way, the next move starts from wherever the mass is
         at.current = p < 0.45 ? from : to;
         pull(from, to, p, body, strands);
+        ink(p);
         if (p < 1) frame = requestAnimationFrame(run);
         else {
           moving = false;
@@ -116,7 +127,7 @@ export default function StickyPill({ current }) {
           <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -7" />
         </filter>
         <linearGradient id="nav-ink" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="42">
-          <stop stopColor="#4f8fd2" /><stop offset="1" stopColor="#1f5592" />
+          <stop style={{ stopColor: "var(--btn)" }} /><stop offset="1" style={{ stopColor: "var(--btn-2)" }} />
         </linearGradient>
       </defs>
       <g filter="url(#nav-goo)" fill="url(#nav-ink)" stroke="url(#nav-ink)" strokeWidth="0" strokeLinecap="round">

@@ -1,7 +1,7 @@
 const TIME = 1500; // ms for the whole page
 const LIFE = 420; // ms each pixel glows before it has become part of the page
-const TONES = [[29, 76, 122], [47, 111, 174], [74, 144, 214], [23, 63, 105], [120, 180, 236]];
-const GOLD = [[226, 199, 124], [248, 237, 203]];
+const TONES = [[51, 47, 44], [82, 75, 70], [127, 117, 110], [43, 40, 37], [167, 157, 149]];
+const ORANGE = [[254, 128, 37], [222, 87, 9], [255, 218, 187]];
 
 /* soft random hills, 0 to 1, so the edge of the build drifts instead of running straight */
 const hills = (cols, rows, span) => {
@@ -61,7 +61,7 @@ export function buildPage(curtain, done) {
     const up = 1 - r / rows;
     // mostly from the ground up; the last part is grain, so the edge is made of loose pixels
     starts[n] = (up * 0.52 + broad(c, r) * 0.22 + fine(c, r) * 0.1 + Math.random() ** 2 * 0.16) * (TIME - LIFE);
-    const from = Math.random() < 0.07 ? GOLD : TONES;
+    const from = Math.random() < 0.2 ? ORANGE : TONES;
     image.data.set(from[Math.floor(Math.random() * from.length)], n * 4);
   }
 

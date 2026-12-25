@@ -3,7 +3,7 @@ import useCanvas from "../../utils/useCanvas";
 import { PLANTS, leap, newRun, step } from "./run";
 import "./pixelrun.css";
 
-const COLOURS = { g: "#e2c77c", d: "#a37c33", w: "#fbf3da", k: "#081629", b: "#5f9fdf", c: "#356fa9" };
+const COLOURS = { g: "#fe8025", d: "#c04a07", w: "#ffe6cf", k: "#111110", b: "#918780", c: "#524c47" };
 
 const BODY = [
   ".................d...d..",
@@ -57,16 +57,16 @@ export default function PixelRun() {
     // low hills far behind, cut from the same pixels
     const tile = px * 5;
     const from = Math.floor((r.far * 0.16) / tile);
-    ctx.fillStyle = "rgba(72,140,208,.13)";
+    ctx.fillStyle = "rgba(122,113,106,.13)";
     for (let i = 0; i <= w / tile + 1; i++) {
       const n = from + i;
       const up = Math.round(5 + 4 * Math.sin(n * 0.21) + 3 * Math.sin(n * 0.083 + 2)) * px * 1.5;
       if (up > 0) ctx.fillRect(Math.round(i * tile - ((r.far * 0.16) % tile)), ground - up, tile, up);
     }
 
-    ctx.fillStyle = "rgba(150,200,248,.55)";
+    ctx.fillStyle = "rgba(196,187,180,.55)";
     ctx.fillRect(0, ground, w, px / 2);
-    ctx.fillStyle = "rgba(150,200,248,.26)";
+    ctx.fillStyle = "rgba(196,187,180,.26)";
     for (let i = 0; i < w / 90 + 2; i++) {
       const n = Math.floor(r.far / 90) + i;
       ctx.fillRect(Math.round(i * 90 - (r.far % 90) + ((n * 37) % 50)), ground + px * (1.5 + (n % 2) * 1.25), px * (3 + (n % 3) * 2), px / 2);

@@ -9,11 +9,11 @@ import "./serviceshowcase.css";
    site.js cannot silently reassign every colour. */
 const ACCENTS = {
   "website-design": "#7b3fe4",
-  "web-development": "#2b7fff",
+  "web-development": "#857b74",
   "seo-optimization": "#12b886",
   "maintenance-support": "#f08c28",
   "website-revamps": "#d63f9a",
-  "domain-hosting": "#12a5c4",
+  "domain-hosting": "#4d4742",
 };
 
 /**

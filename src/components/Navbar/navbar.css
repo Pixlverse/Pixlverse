@@ -92,6 +92,8 @@
   background: rgba(255, 255, 255, 0.08);
 }
 .nav-link.active { color: #fff; font-weight: 600; }
+/* StickyPill.jsx marks the words the light highlight is behind */
+.nav-link[data-ink], .nav-link[data-ink]:hover { color: var(--deep); background: none; transition: color 0.1s; }
 
 /* the sticky highlight behind the links; StickyPill.jsx draws it */
 .nav-ink { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
@@ -217,7 +219,7 @@
     border-radius: 16px;
   }
   .nav-ink { display: none; }
-  .nav-link.active { background: linear-gradient(#3f7fc2, #1f5592); }
+  .nav-link.active, .nav-link.active:hover { background: linear-gradient(var(--btn), var(--btn-2)); color: var(--deep); transition: none; }
 
   .nav-cta-item { margin-top: 8px; }
   .nav-cta { display: block; width: 100%; text-align: center; padding: 14px 22px; }

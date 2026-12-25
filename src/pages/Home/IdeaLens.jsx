@@ -1,27 +1,29 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { kindOf } from "../../components/SiteSketch";
-import { HERO_TRUST, PROJECTS } from "../../data/site";
+import { HERO_TRUST } from "../../data/site";
 import { drawThrough, forget } from "./bend";
 import { IS_PRERENDER } from "../../utils/prerender";
 
-/* Ideas in people's own words, and what each becomes. `client` is a real one from site.js;
-   where there is none yet, `quip` has the last word. */
+/* Ideas in people's own words, what each becomes, and a last word on it. */
 const IDEAS = [
-  { idea: "pizza delivered hot in Doha", made: "Restaurant site", client: "Mio Pizzeria" },
-  { idea: "an app for my gym", made: "Fitness app", quip: "We'll do the heavy lifting" },
-  { idea: "flats to rent in Birmingham", made: "Property website", client: "AJ Homes & Lettings Ltd" },
-  { idea: "every order on one screen", made: "Order dashboard", quip: "Goodbye, 14 spreadsheets" },
-  { idea: "a law firm people trust", made: "Law firm website", client: "Komath & Associates" },
-  { idea: "rooms booked online", made: "Booking system", quip: "Your phone can nap now" },
-  { idea: "a supermarket in your pocket", made: "Online grocery", client: "Nearbymart" },
-  { idea: "my clothes label, online", made: "Online store", quip: "Sells while you snore" },
-  { idea: "holidays planned for you", made: "Travel website", client: "Alisha Tours & Travels" },
-  { idea: "help with my next job", made: "Careers website", client: "Evolvers Career Clinic" },
-].map((it) => {
-  const real = PROJECTS.find((p) => p.name === it.client);
-  return { ...it, id: it.made, note: real ? `${real.name}, ${real.location}` : it.quip };
-});
+  { idea: "tickets for our events", made: "Ticketing site", note: "The queue is cancelled" },
+  { idea: "an app for my gym", made: "Fitness app", note: "We'll do the heavy lifting" },
+  { idea: "invoices that send themselves", made: "Billing software", note: "Polite, but relentless" },
+  { idea: "rooms booked online", made: "Booking system", note: "Your phone can nap now" },
+  { idea: "a shop that knows its regulars", made: "Loyalty app", note: "Paper stamp cards, retired" },
+  { idea: "a site as good as my work", made: "Portfolio website", note: "Show off, politely" },
+  { idea: "every order on one screen", made: "Order dashboard", note: "Goodbye, 14 spreadsheets" },
+  { idea: "classes people take at home", made: "Learning platform", note: "Pyjamas allowed" },
+  { idea: "deliveries on a live map", made: "Delivery tracker", note: "No more \"where is it?\"" },
+  { idea: "a marketplace for makers", made: "Marketplace", note: "Haggling not included" },
+  { idea: "a website from this decade", made: "Company website", note: "2009 wants its site back" },
+  { idea: "all my clients in one place", made: "Customer portal", note: "Sticky notes can go home" },
+  { idea: "my clothes label, online", made: "Online store", note: "Sells while you snore" },
+  { idea: "dinner in three taps", made: "Food ordering app", note: "Hungry thumbs welcome" },
+  { idea: "stock that counts itself", made: "Inventory system", note: "You can stop at 1, 2, 3" },
+  { idea: "my whole team on one app", made: "Team app", note: "This meeting is cancelled" },
+].map((it) => ({ ...it, id: it.made }));
 const mix = (a, b, t) => a + (b - a) * t;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const QUIPS = {
@@ -34,12 +36,16 @@ const QUIPS = {
 const ROWS = 7;
 const MIDDLE = 3; // the visitor's own idea sits in the centre of this row
 const WALL = Array.from({ length: ROWS }, (_, r) =>
-  Array.from({ length: 7 }, (__, c) => (r === MIDDLE && c === 3 ? "own" : (r * 3 + c) % IDEAS.length))
+  Array.from({ length: 7 }, (__, c) => (r === MIDDLE && c === 3 ? "own" : (r * 5 + c) % IDEAS.length))
 );
 const HOLD = 2500; // ms the lens rests on each idea
-const PLACES = [0.25, 0.7, 0.42, 0.82, 0.18, 0.58]; // where along the wall it looks next
 const [PLAIN, MAGNIFIED] = [1.02, 1.6]; // how strongly it enlarges while searching, and on arrival
-const TOUR = [0, 3, 2, 1, 4, 5, 6, 7, 8, 9];
+/* scattered, not lined up: every idea sits a little higher or lower, larger or smaller */
+const loose = (r, c) => ({
+  "--dy": [-6, 5, -2, 7, -5, 3, 6, -7][(r * 3 + c * 5) % 8],
+  "--size": [1, 0.84, 1.14, 0.92, 1.08, 0.8, 1.02][(r * 2 + c * 3) % 7],
+  "--dx": [0, 18, -10, 26, 6][(r + c * 2) % 5],
+});
 
 /* what somebody is probably describing */
 const guess = (text) => {
@@ -72,18 +78,21 @@ export default function IdeaLens() {
     const glass = lens.current;
     const canvas = glass.querySelector("canvas");
     const ctx = canvas.getContext("2d");
-    const ink = getComputedStyle(document.body).getPropertyValue("--deep").trim();
+    const [ink, mark] = ["--ink", "--mark"].map((v) => getComputedStyle(glass).getPropertyValue(v).trim());
     let type = 24;
     let drawn = "";
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let spots = [];
+    // each row can slide sideways, to bring ideas from beyond the edge into reach
+    const rows = [...area.querySelectorAll(".hm-words > p")].map((el) => ({ el, shift: 0, left: 0, right: 0 }));
     let [w, h] = [0, 0];
     let [x, y] = [0, 0]; // the middle of the glass, kept clear of the edges
     let [fx, fy] = [0, 0]; // the point on the wall it is reading
     let lit = null;
     let frame = 0;
+    let gone = false;
     let then = 0;
-    let stop = 0;
+    let shown = []; // what it has read lately
     let since = 0;
     let goal = null;
     let trip = null;
@@ -104,27 +113,57 @@ export default function IdeaLens() {
       drawn = "";
       const box = area.getBoundingClientRect();
       const zoom = box.width / w;
+      rows.forEach((row) => {
+        const b = row.el.getBoundingClientRect();
+        row.left = (b.left - box.left) / zoom - row.shift;
+        row.right = (b.right - box.left) / zoom - row.shift;
+      });
       spots = [...area.querySelectorAll("[data-idea]")].map((el) => {
         const b = el.getBoundingClientRect();
-        return { el, glow: 0, it: IDEAS.find((it) => it.id === el.dataset.idea), id: el.dataset.idea, x: (b.left + b.width / 2 - box.left) / zoom, y: (b.top + b.height / 2 - box.top) / zoom };
+        return { el, row: rows.find((row) => row.el === el.parentNode), glow: 0, it: IDEAS.find((it) => it.id === el.dataset.idea), id: el.dataset.idea, x: (b.left + b.width / 2 - box.left) / zoom, y: (b.top + b.height / 2 - box.top) / zoom };
       });
       if (first) [x, y, fx, fy] = [w * 0.5, h * 0.5, w * 0.5, h * 0.5];
     };
-    /* the copy of an idea that is easiest to reach without leaving the middle of the wall */
+    /* the idea closest to a point; with an id, the closest copy of that one */
     const nearest = (id, px, py) => {
       const tall = id ? 4 : 1.6; // on its own it keeps to the middle rows, where the glass is full of words
       const r = glass.offsetWidth / 2;
-      const fits = spots.filter((s) => (!id || s.id === id) && s.x > r * 0.7 && s.x < w - r * 0.7);
-      return (fits.length ? fits : spots).reduce((a, s) =>
+      const some = spots.filter((s) => !id || s.id === id);
+      const fits = some.filter((s) => s.x > r * 0.7 && s.x < w - r * 0.7);
+      return (fits.length ? fits : some).reduce((a, s) =>
         Math.hypot(s.x - px, (s.y - py) * tall) < Math.hypot(a.x - px, (a.y - py) * tall) ? s : a);
+    };
+    /* where an idea will be once its row has slid it within reach of the glass */
+    const reach = (s, r) => clamp(s.x, Math.min(r * 1.05, w / 2), Math.max(w - r * 1.05, w / 2));
+    /* any idea the glass can sit squarely over, that it hasn't just been to */
+    const wander = (r) => {
+      const all = spots.filter((s) => {
+        const shift = s.row.shift + reach(s, r) - s.x;
+        const covered = reach(s, r) === s.x || (s.row.left + shift < 0 && s.row.right + shift > w);
+        return s.it && covered && s.y > r - 6 && s.y < h - r + 6;
+      });
+      if (!all.length) return nearest(null, w / 2, h / 2);
+      shown = shown.slice(-Math.min(9, new Set(all.map((s) => s.id)).size - 1));
+      const fresh = all.filter((s) => !shown.includes(s.id));
+      // far enough to be a trip, near enough not to rush
+      const away = fresh.filter((s) => {
+        const far = Math.max(Math.hypot(reach(s, r) - fx, s.y - fy), Math.abs(reach(s, r) - s.x));
+        return far > r * 0.8 && far < 560;
+      });
+      const from = away.length ? away : fresh.length ? fresh : all;
+      const next = from[Math.floor(Math.random() * from.length)];
+      shown.push(next.id);
+      return next;
     };
     /* a loose zig-zag from here to the next idea, never quite the same twice */
     const setOff = (r, quick) => {
-      const end = { x: clamp(goal.x, Math.min(r + 12, w / 2), Math.max(w - r - 12, w / 2)), y: clamp(goal.y, Math.min(r + 8, h / 2), Math.max(h - r - 8, h / 2)) };
-      const far = Math.hypot(end.x - x, end.y - y, goal.x - fx, goal.y - fy);
+      const gx = reach(goal, r);
+      const slide = { from: goal.row.shift, to: goal.row.shift + gx - goal.x };
+      const end = { x: clamp(gx, Math.min(r + 12, w / 2), Math.max(w - r - 12, w / 2)), y: clamp(goal.y, Math.min(r + 8, h / 2), Math.max(h - r - 8, h / 2)) };
+      const far = Math.hypot(end.x - x, end.y - y, gx - fx, goal.y - fy, slide.to - slide.from);
       const close = far < 60;
       trip = {
-        from: { x, y, fx, fy }, end, t: 0,
+        from: { x, y, fx, fy }, end, gx, slide, t: 0,
         time: close ? 0.3 : quick ? 1.3 : Math.min(4, 2.5 + far / 480 + Math.random() * 0.4),
         turns: quick ? 2 : 3 + Math.round(Math.random()),
         swing: close ? 0 : (quick ? 30 : 46 + Math.random() * 16) * (Math.random() < 0.5 ? -1 : 1),
@@ -138,11 +177,7 @@ export default function IdeaLens() {
       const r = glass.offsetWidth / 2;
       if (hand) goal = trip = null;
       else if (typed ? goal?.id !== "own" : !goal || goal.id === "own" || (trip.t >= 1 && now - since > HOLD)) {
-        if (typed) goal = nearest("own", fx, fy);
-        else {
-          goal = nearest(IDEAS[TOUR[stop % TOUR.length]].id, w * PLACES[stop % PLACES.length], h / 2);
-          stop += 1;
-        }
+        goal = typed ? nearest("own", fx, fy) : wander(r);
         setOff(r, typed);
       }
 
@@ -165,7 +200,14 @@ export default function IdeaLens() {
         const base = mix(mix(from.y, end.y, u), h / 2, Math.sin(u * Math.PI));
         x = mix(from.x, end.x, u) + lean;
         y = clamp(base + side, room, h - room);
-        fx = mix(from.fx, goal.x, u) + lean;
+        fx = mix(from.fx, trip.gx, u) + lean;
+        if (trip.slide.to !== trip.slide.from) {
+          const { row } = goal;
+          const was = row.shift;
+          row.shift = mix(trip.slide.from, trip.slide.to, u);
+          row.el.style.translate = `${row.shift}px 0`;
+          spots.forEach((s) => { if (s.row === row) s.x += row.shift - was; });
+        }
         fy = mix(mix(from.fy, goal.y, u), h / 2, Math.sin(u * Math.PI)) + side;
         found = trip.close || t > 0.9;
       }
@@ -183,11 +225,11 @@ export default function IdeaLens() {
       });
       const visitor = steer.current.yours;
       const power = mix(PLAIN, MAGNIFIED, zoom);
-      const state = [fx, fy, power, lit ? lit.glow : 0].map((n) => n.toFixed(2)).join() + visitor.made + visitor.note;
+      const state = [fx, fy, power, lit ? lit.glow : 0, trip ? trip.t : 0].map((n) => n.toFixed(2)).join() + visitor.made + visitor.note;
       if (state !== drawn) {
         drawn = state;
         drawThrough(ctx, {
-          r, scale: canvas.width / (r * 2), fx, fy, power, size: type, ink,
+          r, scale: canvas.width / (r * 2), fx, fy, power, size: type, ink, mark,
           words: spots.map((s) => ({ x: s.x, y: s.y, glow: s.glow, ...(s.it || visitor) })),
         });
       }
@@ -218,7 +260,7 @@ export default function IdeaLens() {
     measure();
     size.observe(area);
     // letter widths change when the web font arrives
-    document.fonts?.load('600 24px "Familjen Grotesk"').then(() => { forget(); drawn = ""; if (still && w) tick(performance.now()); });
+    document.fonts?.load('600 24px "Familjen Grotesk"').then(() => { forget(); drawn = ""; if (still && w && !gone) tick(performance.now()); });
     [...area.querySelectorAll("p")].forEach((row) => size.observe(row));
     const seen = new IntersectionObserver(([entry]) => {
       cancelAnimationFrame(frame);
@@ -231,6 +273,8 @@ export default function IdeaLens() {
     area.addEventListener("pointermove", move);
     area.addEventListener("pointerleave", leave);
     return () => {
+      gone = true;
+      light(null);
       cancelAnimationFrame(frame);
       clearTimeout(let_go);
       size.disconnect();
@@ -269,7 +313,7 @@ export default function IdeaLens() {
           <p key={r}>
             {row.map((n, c) => (n === "own"
               ? <b key={c} data-idea="own">{mine || "your idea"}</b>
-              : <span key={c} data-idea={IDEAS[n].id}>{IDEAS[n].idea}</span>
+              : <span key={c} data-idea={IDEAS[n].id} style={loose(r, c)}>{IDEAS[n].idea}</span>
             ))}
           </p>
         ))}</div>

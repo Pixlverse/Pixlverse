@@ -1,26 +1,29 @@
 /* ============================================================
-   The site theme. Deep sapphire with soft gold highlights, Familjen Grotesk, compact scale.
+   The site theme. Charcoal with orange highlights, Familjen Grotesk, compact scale.
    Pages sit in <main class="sv">; the parts they share live here and
    each page's own pieces live beside it. The navbar, footer and
    splash screen are coloured at the bottom.
    ============================================================ */
 /* The whole palette. Triplets are used where the page needs transparency,
    and the canvases read --line, --mid and --spark from here too. */
-body.sapphire {
-  --ground: linear-gradient(158deg, #0b1c33 0, #102c4d 38%, #173f69 72%, #1d4c7a 100%);
-  --glow-a: 74 144 214;
-  --glow-b: 44 128 205;
-  --hi: #e2c77c;        /* buttons, figures, selected items */
-  --hi-2: #bd963f;      /* the far end of highlight gradients */
-  --hi-pale: #f8edcb;
-  --deep: #081629;      /* text on highlights, footer */
-  --lens-dim: #66552a;
-  --text: #f5f9ff;
-  --soft: #c3d4e8;
-  --line: 150 200 248;
-  --mid: 72 140 208;
-  --spark: 238 214 150;
-  --shade: 3 10 22;
+body.charcoal {
+  --ground: linear-gradient(158deg, #151413 0, #1e1d1b 38%, #2b2825 72%, #332f2c 100%);
+  --glow-a: 127 117 110;
+  --glow-b: 101 93 87;
+  --ember: 226 96 24;   /* warm light in the corners of the page */
+  --hi: #fe8025;        /* figures, lines, selected text */
+  --hi-2: #de5709;      /* the far end of highlight gradients */
+  --btn: #ffb066;       /* buttons: a lighter orange than the text and lines */
+  --btn-2: #ff9138;
+  --hi-pale: #ffdabb;
+  --deep: #111110;      /* text on highlights, footer */
+  --lens-dim: #873205;
+  --text: #faf9f9;
+  --soft: #d7d0c9;
+  --line: 196 187 180;
+  --mid: 122 113 106;
+  --spark: 255 162 92;
+  --shade: 11 11 10;
 }
 .sv {
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -29,15 +32,15 @@ body.sapphire {
   overflow-x: clip;
 }
 /* the whole page, menu and footer included, sits 5% larger */
-body.sapphire { background: var(--deep); zoom: 1.05; }
-body.sapphire::before {
+body.charcoal { background: var(--deep); zoom: 1.05; }
+body.charcoal::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(55% 60% at 92% 8%, rgb(var(--glow-a) / 0.4), transparent),
-    radial-gradient(52% 46% at 0 104%, rgb(var(--glow-b) / 0.24), transparent),
+    radial-gradient(55% 60% at 92% 8%, rgb(var(--ember) / 0.13), transparent),
+    radial-gradient(52% 46% at 0 104%, rgb(var(--ember) / 0.08), transparent),
     var(--ground);
 }
 .sv h1, .sv h2, .sv h3 { font-family: inherit; color: inherit; font-weight: 600; letter-spacing: -0.025em; text-wrap: balance; }
@@ -49,7 +52,7 @@ body.sapphire::before {
   display: inline-block;
   padding: 12px 22px;
   border-radius: 20px 5px 20px 5px;
-  background: linear-gradient(105deg, var(--hi), var(--hi-2));
+  background: linear-gradient(105deg, var(--btn), var(--btn-2));
   color: var(--deep);
   font-weight: 600;
   transition: border-radius 0.3s var(--ease);
@@ -131,16 +134,16 @@ body.sapphire::before {
 /* ============================================================
    Shared chrome
    ============================================================ */
-body.sapphire .navbar-inner { background: color-mix(in srgb, var(--deep) 88%, transparent); border-color: rgb(var(--line) / 0.16); box-shadow: 0 12px 34px rgb(var(--shade) / 0.35); }
-body.sapphire .nav-cta { background: var(--hi); color: var(--deep); box-shadow: none; }
-body.sapphire .nav-cta:hover { background: #fff; color: var(--deep); }
-body.sapphire .scroll-progress { background: var(--hi); }
-body.sapphire .back-to-top { background: var(--deep); box-shadow: 0 8px 22px rgb(var(--shade) / 0.4); }
-body.sapphire .footer { background: var(--deep); color: var(--soft); }
-body.sapphire .footer::before { display: none; }
-body.sapphire .footer :is(p, li, li a) { color: var(--soft); }
-body.sapphire .footer a:hover { color: var(--hi); }
+body.charcoal .navbar-inner { background: color-mix(in srgb, var(--deep) 88%, transparent); border-color: rgb(var(--line) / 0.16); box-shadow: 0 12px 34px rgb(var(--shade) / 0.35); }
+body.charcoal .nav-cta { background: linear-gradient(105deg, var(--btn), var(--btn-2)); color: var(--deep); box-shadow: none; }
+body.charcoal .nav-cta:hover { background: #fff; color: var(--deep); }
+body.charcoal .scroll-progress { background: var(--hi); }
+body.charcoal .back-to-top { background: var(--deep); box-shadow: 0 8px 22px rgb(var(--shade) / 0.4); }
+body.charcoal .footer { background: var(--deep); color: var(--soft); }
+body.charcoal .footer::before { display: none; }
+body.charcoal .footer :is(p, li, li a) { color: var(--soft); }
+body.charcoal .footer a:hover { color: var(--hi); }
 @media (max-width: 900px) {
-  body.sapphire .nav-menu { background: var(--deep); }
+  body.charcoal .nav-menu { background: var(--deep); }
 }
-body.sapphire ::selection { background: rgb(var(--spark) / 0.3); color: #fff; }
+body.charcoal ::selection { background: rgb(var(--spark) / 0.3); color: #fff; }

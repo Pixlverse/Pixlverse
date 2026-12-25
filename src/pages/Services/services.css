@@ -85,7 +85,7 @@
 .sv-idea[data-stage="0"] .ws-desk { opacity: 0; }
 .sv-idea[data-stage="0"] > div > svg { opacity: 1; }
 .sv-idea[data-stage="0"] svg path { stroke-dashoffset: 0; }
-.sv-idea[data-stage="1"] .ws { background: #0c2542; }
+.sv-idea[data-stage="1"] .ws { background: #1a1817; }
 .sv-idea[data-stage="1"] .ws :is(b, span, strong, p, u) { color: transparent; background-color: rgb(var(--line) / 0.1); outline-color: rgb(var(--line) / 0.6); }
 .sv-idea[data-stage="1"] .ws-main u { background-color: var(--hi); }
 .sv-idea[data-stage="1"] .ws img { clip-path: inset(100% 0 0 0); }
