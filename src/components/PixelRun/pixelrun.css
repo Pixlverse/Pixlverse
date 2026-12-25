@@ -1,9 +1,9 @@
 /* The footer's top edge is the ground the fox runs on. */
-.px-run { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; color: #c3d4e8; font: 500 0.95rem/1.3 "Familjen Grotesk", system-ui, sans-serif; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; }
+.px-run { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; color: #d7d0c9; font: 500 0.95rem/1.3 "Familjen Grotesk", system-ui, sans-serif; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; }
 .px-run canvas { display: block; width: 100%; height: 196px; image-rendering: pixelated; }
 .px-run span { position: absolute; right: max(24px, calc((100% - 1200px) / 2)); top: 26px; }
-.px-run b { font-weight: 600; font-size: 1.2em; color: #e2c77c; }
+.px-run b { font-weight: 600; font-size: 1.2em; color: #fe8025; }
 .px-run:hover span { color: #fff; }
-.px-run:focus-visible { outline: 2px solid #e2c77c; outline-offset: -4px; }
+.px-run:focus-visible { outline: 2px solid #fe8025; outline-offset: -4px; }
 @media (max-width: 600px) { .px-run canvas { height: 172px; } .px-run span { top: 16px; right: 20px; } }
 @media (prefers-reduced-motion: reduce) { .px-run { pointer-events: none; } .px-run span { display: none; } }

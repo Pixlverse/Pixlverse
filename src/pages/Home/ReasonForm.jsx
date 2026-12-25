@@ -9,7 +9,7 @@ const turn = (a) => a - Math.PI * Math.round(a / Math.PI);
 const NONE = [0, 0, 0, 0, 0, 0, 0, 0, 0];
 
 /* Each form gives block `i`: centre x y z (y points down), size x y z,
-   tilt, spin, and how gold it is. The order matches WHY_POINTS. */
+   tilt, spin, and how warm it is. The order matches WHY_POINTS. */
 const FORMS = [
   // details: every block cut to fit, and the last one sliding into place
   (i, t) => {
@@ -57,8 +57,8 @@ const FORMS = [
 const CORNERS = [...Array(8).keys()].map((c) => [c & 1 ? 0.5 : -0.5, c & 2 ? 0.5 : -0.5, c & 4 ? 0.5 : -0.5]);
 const FACES = [[0, 1, 3, 2], [5, 4, 6, 7], [4, 0, 2, 6], [1, 5, 7, 3], [4, 5, 1, 0], [2, 3, 7, 6]];
 /* lit face colours, in step with --mid and --hi in styles/theme.css */
-const BLUE = [104, 168, 232];
-const GOLD = [240, 212, 138];
+const STONE = [150, 142, 135];
+const ORANGE = [255, 138, 48];
 const LIGHT = [-0.42, -0.78, -0.46];
 
 export default function ReasonForm({ at }) {
@@ -89,7 +89,7 @@ export default function ReasonForm({ at }) {
       // each block moves at its own pace, so the set streams between forms
       const k = still ? 1 : 1 - Math.exp(-dt * (3 + (i % 7) * 0.55));
       for (let j = 0; j < 9; j++) b[j] += (to[j] - b[j]) * k;
-      const [x, y, z, bx, by, bz, rx, ry, gold] = b;
+      const [x, y, z, bx, by, bz, rx, ry, warm] = b;
       const [ca, sa, cb, sb] = [Math.cos(rx), Math.sin(rx), Math.cos(ry), Math.sin(ry)];
       const points = CORNERS.map(([u, v, q]) => {
         const [lx, ly, lz] = [u * bx, v * by, q * bz];
@@ -97,10 +97,10 @@ export default function ReasonForm({ at }) {
         const tz = ly * sa + lz * ca;
         return view(x + lx * cb - tz * sb, y + ty, z + lx * sb + tz * cb);
       });
-      return { points, gold, deep: view(x, y, z)[2], seen: Math.min(bx, by, bz) > 0.01 };
+      return { points, warm, deep: view(x, y, z)[2], seen: Math.min(bx, by, bz) > 0.01 };
     });
 
-    solid.filter((b) => b.seen).sort((a, b) => b.deep - a.deep).forEach(({ points, gold, deep }) => {
+    solid.filter((b) => b.seen).sort((a, b) => b.deep - a.deep).forEach(({ points, warm, deep }) => {
       const flat = points.map(([x, y, z]) => {
         const near = 4.4 / (4.4 + z);
         return [w / 2 + x * size * near, h / 2 + y * size * near];
@@ -116,7 +116,7 @@ export default function ReasonForm({ at }) {
         // the winding puts the outward normal on the far side of this product
         const lit = Math.abs(n.reduce((s, m, k) => s + (m / len) * LIGHT[k], 0));
         const shade = (0.24 + 0.78 * lit) * (1 - Math.max(0, deep) * 0.16);
-        ctx.fillStyle = `rgb(${BLUE.map((m, k) => Math.round((m + (GOLD[k] - m) * gold) * shade)).join(",")})`;
+        ctx.fillStyle = `rgb(${STONE.map((m, k) => Math.round((m + (ORANGE[k] - m) * warm) * shade)).join(",")})`;
         ctx.strokeStyle = ctx.fillStyle;
         ctx.beginPath();
         f.forEach((k, j) => ctx[j ? "lineTo" : "moveTo"](flat[k][0], flat[k][1]));

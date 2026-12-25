@@ -42,7 +42,7 @@ export default function PixelName() {
     const { dots, gap } = made.current;
     const gone = still ? 0 : Math.max(0, Math.min(1, (90 - ctx.canvas.getBoundingClientRect().top) / (h * 1.3)));
     const reach = Math.min(90, w * 0.12);
-    const [gold, blue] = [ink("spark", 1), ink("line", 1)];
+    const [warm, cool] = [ink("spark", 1), ink("line", 1)];
     let last;
     for (const d of dots) {
       let tx = d.hx + gone * (d.n - 0.4) * 260;
@@ -61,8 +61,8 @@ export default function PixelName() {
       d.y += (ty - d.y) * k;
       const shine = still ? 0 : Math.max(0, Math.sin(d.hx * 0.011 - time * 1.1 + d.n * 0.7)) ** 6;
       const s = gap * (0.66 + 0.12 * d.n + shine * 0.12);
-      // one colour, with gold only where the light passes over
-      const tone = shine > 0.35 + d.n * 0.4 ? gold : blue;
+      // one colour, with warm only where the light passes over
+      const tone = shine > 0.35 + d.n * 0.4 ? warm : cool;
       if (tone !== last) ctx.fillStyle = last = tone;
       ctx.globalAlpha = (0.62 + d.n * 0.22 + shine * 0.3) * (1 - gone * 0.8);
       ctx.fillRect(d.x - s / 2, d.y - s / 2, s, s);

@@ -111,12 +111,14 @@ const Contact = () => {
             <h2>Tell Us About Your Project</h2>
             <fieldset>
               <legend>What do you need? Pick one.</legend>
-              {ENQUIRY_TYPES.map((t) => (
-                <label key={t}>
-                  <input type="radio" name="enquiryType" value={t} checked={v.enquiryType === t} onChange={change} required />
-                  <span>{t}</span>
-                </label>
-              ))}
+              <div>
+                {ENQUIRY_TYPES.map((t) => (
+                  <label key={t}>
+                    <input type="radio" name="enquiryType" value={t} checked={v.enquiryType === t} onChange={change} required />
+                    <span>{t}</span>
+                  </label>
+                ))}
+              </div>
             </fieldset>
             <div className="ct-two">
               <Field label="First name" name="firstName" value={v.firstName} onChange={change} autoComplete="given-name" />

@@ -15,11 +15,6 @@
 .pj-info { position: relative; z-index: 1; flex: none; width: 100%; }
 .pj-info li { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px 60px; align-items: start; }
 .sv .pj-info h2 { font-size: clamp(1.9rem, 4.1vw, 3.5rem); line-height: 1; letter-spacing: -0.035em; }
-.pj-info dl { display: flex; margin: 18px 0 0; }
-.pj-info dl div { padding-right: 24px; }
-.pj-info dl div + div { padding-left: 24px; border-left: 1px solid rgb(var(--line) / 0.3); }
-.pj-info dt { font-size: 0.86rem; color: var(--soft); }
-.pj-info dd { margin: 0; font-weight: 600; color: var(--hi); }
 .pj-info p { margin-bottom: 16px; color: var(--soft); }
 
 .pj-note { padding-bottom: 20px; font-size: 0.93rem; color: var(--soft); }
@@ -29,9 +24,6 @@
   .pj-pin { gap: 20px; padding-top: 76px; }
   .pj-wall { width: min(84vw, 62vh); }
   .pj-info li { grid-template-columns: minmax(0, 1fr); align-content: start; }
-  .pj-info dl { margin-top: 10px; }
-  .pj-info dl div { padding-right: 16px; }
-  .pj-info dl div + div { padding-left: 16px; }
   .pj-info p { margin-bottom: 12px; font-size: 0.95rem; line-height: 1.42; }
 }
 /* short phones: keep the button and progress on screen */

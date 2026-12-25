@@ -57,7 +57,7 @@ export default function SectorFlow() {
       const copies = Math.ceil(w / length) + 1;
       [false, true].forEach((italic) => {
         ctx.font = face(italic, size);
-        ctx.fillStyle = italic ? ink("spark", 1) : "#f5f9ff";
+        ctx.fillStyle = italic ? ink("spark", 1) : "#faf9f9";
         set.forEach((l) => {
           if (l.italic !== italic) return;
           for (let c = 0; c < copies; c++) {
