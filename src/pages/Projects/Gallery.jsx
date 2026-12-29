@@ -6,6 +6,9 @@ import { IS_PRERENDER } from "../../utils/prerender";
 
 const LAST = PROJECTS.length - 1;
 
+/* The first two are on screen at once; the rest wait behind the page's script. */
+const rush = (i) => (i < 2 ? "high" : "low");
+
 /** Our work on a curved wall. The page holds still while scrolling walks you along it. */
 export default function Gallery() {
   const track = useRef(null);
@@ -59,12 +62,12 @@ export default function Gallery() {
     <section className="pj-track" ref={track} style={{ "--n": PROJECTS.length }}>
       <div className="pj-pin">
         <div className="pj-glow" aria-hidden="true">
-          {PROJECTS.map((p, i) => <img key={p.name} src={p.image} alt="" width="1400" height="720" data-on={i === at} />)}
+          {PROJECTS.map((p, i) => <img key={p.name} src={p.image} alt="" width="1400" height="720" fetchPriority={rush(i)} data-on={i === at} />)}
         </div>
         <div className="pj-wall" ref={wall}>
           {PROJECTS.map((p, i) => (
             <img
-              key={p.name} src={p.image} alt={`${p.name} website, designed and built by Pixlverse`} width="1400" height="720"
+              key={p.name} src={p.image} alt={`${p.name} website, designed and built by Pixlverse`} width="1400" height="720" fetchPriority={rush(i)}
               onClick={() => go(i)} style={{ visibility: i > 2 ? "hidden" : undefined }}
             />
           ))}

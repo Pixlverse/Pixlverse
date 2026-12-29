@@ -1,5 +1,5 @@
-const TIME = 1500; // ms for the whole page
-const LIFE = 420; // ms each pixel glows before it has become part of the page
+const TIME = 900; // ms for the whole page
+const LIFE = 300; // ms each pixel glows before it has become part of the page
 const TONES = [[51, 47, 44], [82, 75, 70], [127, 117, 110], [43, 40, 37], [167, 157, 149]];
 const ORANGE = [[254, 128, 37], [222, 87, 9], [255, 218, 187]];
 

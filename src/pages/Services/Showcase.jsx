@@ -2,9 +2,9 @@ import React, { useEffect, useRef } from "react";
 import { PROJECTS } from "../../data/site";
 
 const FLOATING = [
+  "Alisha Tours & Travels",
   "Mio Pizzeria",
   "AJ Homes & Lettings Ltd",
-  "Nearbymart",
   "Komath & Associates",
 ].map((n) => PROJECTS.find((p) => p.name === n)).filter(Boolean);
 
@@ -33,10 +33,12 @@ export function FloatingSites() {
   );
 }
 
+/* The loop slides by half its length, and four sites are narrower than the
+   screen, so each half holds the set twice. */
 const Strip = ({ items }) => (
   <div className="sv-strip">
     <div>
-      {[...items, ...items].map((p, i) => (
+      {[...items, ...items, ...items, ...items].map((p, i) => (
         <img
           key={`${p.name}-${i}`}
           src={p.image}

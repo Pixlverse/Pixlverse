@@ -32,16 +32,17 @@ import Contact from "./pages/Contact";
    measurement of anything real. Kept short: the curtain covers the page, so
    every millisecond it stays up is added to Largest Contentful Paint, which
    Google measures. */
-const SPLASH_MS = 900;
+const SPLASH_MS = 600;
 
 const AnimatedRoutes = () => {
   const location = useLocation();
   /* Starts down so the first render matches the prerendered HTML, otherwise
      React throws that HTML away and rebuilds the page. It goes up before the
-     next paint. The prerenderer never raises it, or it would capture it. */
+     next paint, but only if index.html is still holding the screen dark: that
+     is the first load of a visit, and never the prerenderer. */
   const [loading, setLoading] = useState(false);
   useLayoutEffect(() => {
-    if (!IS_PRERENDER) setLoading(true);
+    if (document.documentElement.classList.contains("boot")) setLoading(true);
   }, []);
 
   /* First load only. Moving between routes is instant, and putting a curtain

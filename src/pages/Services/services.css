@@ -14,7 +14,7 @@
 /* ---------- strips ---------- */
 .sv-strips { padding: 22px 0 14px; overflow: hidden; }
 .sv-strip { transform: rotate(-1.6deg) scale(1.03); margin-bottom: 12px; }
-.sv-strip > div { display: flex; gap: 12px; width: max-content; animation: sv-go 60s linear infinite; }
+.sv-strip > div { display: flex; gap: 12px; width: max-content; animation: sv-go 80s linear infinite; }
 .sv-strip + .sv-strip > div { animation-direction: reverse; }
 .sv-strip:hover > div { animation-play-state: paused; }
 .sv-strip img { width: auto; height: clamp(104px, 11.5vw, 156px); aspect-ratio: 1.86; max-width: none; object-fit: cover; object-position: left top; border-radius: 9px; }
