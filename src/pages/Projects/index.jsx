@@ -29,7 +29,7 @@ const Projects = () => (
   <>
     <SEO
       title="Web Design Portfolio | Websites Built by Pixlverse"
-      description="See websites designed and built by Pixlverse for clients in India, the UK, Qatar and beyond: law, real estate, e-commerce, restaurants, travel and more."
+      description="See websites designed and built by Pixlverse for clients in India, the UK, Qatar and beyond: law, real estate, restaurants, travel, careers and more."
       path="/projects"
       jsonLd={[
         organizationSchema,

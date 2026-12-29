@@ -3,7 +3,7 @@
 /* the pages underneath */
 .vc-paper::before, .vc-paper::after { content: ""; position: absolute; inset: 0; z-index: -1; background: #cbc8bc; transform: rotate(0.9deg) translate(5px, 5px); }
 .vc-paper::after { background: #b9b6aa; transform: rotate(1.7deg) translate(9px, 9px); z-index: -2; }
-.sv .vc-paper h2 { font: 400 clamp(2.3rem, 6.4vw, 5.1rem)/1.05 "UnifrakturMaguntia", "Old Standard TT", serif; letter-spacing: -0.01em; text-align: center; }
+.sv .vc-paper h2 { font: 700 clamp(2.1rem, 6.4vw, 5.1rem)/1.05 "Old Standard TT", Georgia, serif; letter-spacing: -0.025em; text-align: center; }
 .vc-folio { display: flex; justify-content: space-between; gap: 16px; margin: 14px 0 22px; padding: 5px 2px; border-top: 3px double var(--ink); border-bottom: 1px solid var(--ink); font-size: 0.95rem; font-style: italic; }
 .vc-page { text-align: left; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
 .vc-page article + article { margin-left: 28px; padding-left: 28px; border-left: 1px solid rgb(23 22 21 / 0.45); }

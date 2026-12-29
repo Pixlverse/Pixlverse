@@ -2,7 +2,7 @@ import React from "react";
 import ProjectThumb from "../ProjectThumb";
 import "./siteframe.css";
 
-/** "https://www.thenearbymart.com/" -> "thenearbymart.com" */
+/** "https://www.ajhomeslettings.co.uk/" -> "ajhomeslettings.co.uk" */
 export function hostOf(url) {
   if (!url) return null;
   try {

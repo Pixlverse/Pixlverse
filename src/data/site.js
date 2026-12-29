@@ -233,7 +233,7 @@ export const SERVICES = [
 ];
 
 /**
- * PROJECTS
+ * PROJECTS, in the order they are shown.
  * `featured` — shown in the Home page "Websites We've Built" grid.
  * `result`   — one-line outcome. Awaiting client input, so it renders only
  *              when a string is supplied (see Section 9 of the content doc).
@@ -242,37 +242,16 @@ export const SERVICES = [
  */
 export const PROJECTS = [
   {
-    name: "Hiwaga Makers",
-    url: "https://hiwagamakers.com/",
-    image: "/images/hiwaga-makers.webp",
-    category: "Advertising",
+    name: "Alisha Tours & Travels",
+    url: "https://alishatravels.in/",
+    image: "/images/alishatravels.webp",
+    partner: "Hiwaga Makers",
+    category: "Travel",
     location: "India",
     blurb:
-      "A full-service advertising and marketing agency that grew from video production and storytelling into a strategic creative partner. We built a website that reflects that story and helps them win brands through strategy, content and campaigns. We are also the web partner for their clients.",
+      "Alisha Tours & Travels creates personalised travel experiences with over a decade of expertise, offering customised leisure, corporate and MICE journeys with seamless planning and exceptional service worldwide.",
     result: null,
-    featured: false,
-  },
-  {
-    name: "Between Global",
-    url: "https://betweenglobal.com/",
-    image: "/images/between-global.webp",
-    category: "Business growth",
-    location: "India",
-    blurb:
-      "A website for a founder-led collective of independent specialists in branding, consulting, marketing and SEO. Visitors can see who would work on their business and build their own team around a brief.",
-    result: null,
-    featured: false,
-  },
-  {
-    name: "Nearbymart",
-    url: "https://www.thenearbymart.com/",
-    image: "/images/nearbymart.webp",
-    category: "E-commerce",
-    location: "India",
-    blurb:
-      "An online storefront for Nearbymart Hypermarket, bringing quality products and everyday convenience to the neighbourhood at prices customers love.",
-    result: null,
-    featured: false,
+    featured: true,
   },
   {
     name: "Mio Pizzeria",
@@ -287,27 +266,26 @@ export const PROJECTS = [
     featured: true,
   },
   {
-    name: "Ananthu Vasudev",
-    url: "https://ananthu.in/",
-    image: "/images/ananthu-vasudev.webp",
-    category: "Personal brand",
+    name: "Between Global",
+    url: "https://betweenglobal.com/",
+    image: "/images/between-global.webp",
+    category: "Business growth",
     location: "India",
     blurb:
-      "A personal website for marketing consultant Ananthu Vasudev, bringing his services, approach, clients and writing together around one line: ideas, made clear.",
+      "A website for a founder-led collective of independent specialists in branding, consulting, marketing and SEO. Visitors can see who would work on their business and build their own team around a brief.",
     result: null,
     featured: false,
   },
   {
-    name: "Alisha Tours & Travels",
-    url: "https://alishatravels.in/",
-    image: "/images/alishatravels.webp",
-    partner: "Hiwaga Makers",
-    category: "Travel",
+    name: "Hiwaga Makers",
+    url: "https://hiwagamakers.com/",
+    image: "/images/hiwaga-makers.webp",
+    category: "Advertising",
     location: "India",
     blurb:
-      "Alisha Tours & Travels creates personalised travel experiences with over a decade of expertise, offering customised leisure, corporate and MICE journeys with seamless planning and exceptional service worldwide.",
+      "A full-service advertising and marketing agency that grew from video production and storytelling into a strategic creative partner. We built a website that reflects that story and helps them win brands through strategy, content and campaigns. We are also the web partner for their clients.",
     result: null,
-    featured: true,
+    featured: false,
   },
   {
     name: "AJ Homes & Lettings Ltd",
@@ -321,17 +299,6 @@ export const PROJECTS = [
     featured: true,
   },
   {
-    name: "Komath & Associates",
-    url: "https://komathassociates.in/",
-    image: "/images/komath-associates.webp",
-    category: "Legal",
-    location: "India",
-    blurb:
-      "A professional website for a respected law firm with nearly two decades of experience, built to communicate trust and make it easy for clients to get in touch.",
-    result: null,
-    featured: false,
-  },
-  {
     name: "Evolvers Career Clinic",
     url: "https://www.evolverscareerclinic.com/",
     image: "/images/evolvers-career-clinic.webp",
@@ -343,35 +310,24 @@ export const PROJECTS = [
     featured: false,
   },
   {
-    name: "Government High School for the Blind, Olassa",
-    url: "https://blindschoolktm.com/",
-    image: "/images/government-high-school-for-the-blind-olassa.webp",
-    category: "Non-profit",
+    name: "Komath & Associates",
+    url: "https://komathassociates.in/",
+    image: "/images/komath-associates.webp",
+    category: "Legal",
     location: "India",
     blurb:
-      "A website for the only high school for visually challenged students owned by the Government of Kerala, designed with accessibility at its core.",
+      "A professional website for a respected law firm with nearly two decades of experience, built to communicate trust and make it easy for clients to get in touch.",
     result: null,
     featured: false,
   },
   {
-    name: "Intern-Preneur Development Program",
-    url: "https://internpreneur.in/",
-    image: "/images/intern-preneur-development-program.webp",
-    category: "EdTech",
+    name: "Ananthu Vasudev",
+    url: "https://ananthu.in/",
+    image: "/images/ananthu-vasudev.webp",
+    category: "Personal brand",
     location: "India",
     blurb:
-      "A website for India's exclusive online finishing school, helping students and professionals build employability through real-world, career-ready training.",
-    result: null,
-    featured: false,
-  },
-  {
-    name: "N'Able by Shibi Anand",
-    url: "https://shibianand.com/",
-    image: "/images/nable-by-shibi-anand.webp",
-    category: "Education",
-    location: "India",
-    blurb:
-      "A website for a personalised support and learning practice that helps individuals and institutions realise their full potential.",
+      "A personal website for marketing consultant Ananthu Vasudev, bringing his services, approach, clients and writing together around one line: ideas, made clear.",
     result: null,
     featured: false,
   },
